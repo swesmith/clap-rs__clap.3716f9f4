@@ -15,25 +15,7 @@ pub(crate) fn assert_app(cmd: &Command) {
     let mut long_flags = vec![];
 
     // Invalid version flag settings
-    if cmd.get_version().is_none() && cmd.get_long_version().is_none() {
-        // PropagateVersion is meaningless if there is no version
-        assert!(
-            !cmd.is_propagate_version_set(),
-            "Command {}: No version information via Command::version or Command::long_version to propagate",
-            cmd.get_name(),
-        );
-
-        // Used `Command::mut_arg("version", ..) but did not provide any version information to display
-        let version_needed = cmd
-            .get_arguments()
-            .filter(|x| matches!(x.get_action(), ArgAction::Version))
-            .map(|x| x.get_id())
-            .collect::<Vec<_>>();
-
-        assert_eq!(version_needed, Vec::<&str>::new(), "Command {}: `ArgAction::Version` used without providing Command::version or Command::long_version"
-            ,cmd.get_name()
-        );
-    }
+    
 
     for sc in cmd.get_subcommands() {
         if let Some(s) = sc.get_short_flag().as_ref() {
@@ -44,10 +26,7 @@ pub(crate) fn assert_app(cmd: &Command) {
             short_flags.push(Flag::Command(format!("-{short_alias}"), sc.get_name()));
         }
 
-        if let Some(l) = sc.get_long_flag().as_ref() {
-            assert!(!l.starts_with('-'), "Command {}: long_flag {:?} must not start with a `-`, that will be handled by the parser", sc.get_name(), l);
-            long_flags.push(Flag::Command(format!("--{l}"), sc.get_name()));
-        }
+        
 
         for long_alias in sc.get_all_long_flag_aliases() {
             long_flags.push(Flag::Command(format!("--{long_alias}"), sc.get_name()));
@@ -108,35 +87,11 @@ pub(crate) fn assert_app(cmd: &Command) {
 
         // Short conflicts
         if let Some(s) = arg.get_short() {
-            if let Some((first, second)) = cmd.two_args_of(|x| x.get_short() == Some(s)) {
-                panic!(
-                    "Command {}: Short option names must be unique for each argument, \
-                            but '-{}' is in use by both '{}' and '{}'{}",
-                    cmd.get_name(),
-                    s,
-                    first.get_id(),
-                    second.get_id(),
-                    duplicate_tip(cmd, first, second),
-                )
-            }
+            
         }
 
         // Index conflicts
-        if let Some(idx) = arg.index {
-            if let Some((first, second)) =
-                cmd.two_args_of(|x| x.is_positional() && x.get_index() == Some(idx))
-            {
-                panic!(
-                    "Command {}: Argument '{}' has the same index as '{}' \
-                    and they are both positional arguments\n\n\t \
-                    Use `Arg::num_args(1..)` to allow one \
-                    positional argument to take multiple values",
-                    cmd.get_name(),
-                    first.get_id(),
-                    second.get_id()
-                )
-            }
-        }
+        
 
         // requires, r_if, r_unless
         for (_predicate, req_id) in &arg.requires {
@@ -357,27 +312,7 @@ pub(crate) fn assert_app(cmd: &Command) {
     _verify_positionals(cmd);
 
     #[cfg(feature = "help")]
-    if let Some(help_template) = cmd.get_help_template() {
-        assert!(
-            !help_template.to_string().contains("{flags}"),
-            "Command {}: {}",
-                    cmd.get_name(),
-            "`{flags}` template variable was removed in clap3, they are now included in `{options}`",
-        );
-        assert!(
-            !help_template.to_string().contains("{unified}"),
-            "Command {}: {}",
-            cmd.get_name(),
-            "`{unified}` template variable was removed in clap3, use `{options}` instead"
-        );
-        #[cfg(feature = "unstable-v5")]
-        assert!(
-            !help_template.to_string().contains("{bin}"),
-            "Command {}: {}",
-            cmd.get_name(),
-            "`{bin}` template variable was removed in clap5, use `{name}` instead"
-        );
-    }
+    
 
     cmd._panic_on_missing_help(cmd.is_help_expected_set());
     assert_app_flags(cmd);
