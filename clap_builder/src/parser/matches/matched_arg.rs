@@ -140,10 +140,10 @@ impl MatchedArg {
         match predicate {
             ArgPredicate::Equals(val) => self.raw_vals_flatten().any(|v| {
                 if self.ignore_case {
+                    OsString::as_os_str(v) == OsStr::new(val)
+                } else {
                     // If `v` isn't utf8, it can't match `val`, so `OsStr::to_str` should be fine
                     eq_ignore_case(&v.to_string_lossy(), &val.to_string_lossy())
-                } else {
-                    OsString::as_os_str(v) == OsStr::new(val)
                 }
             }),
             ArgPredicate::IsPresent => true,
