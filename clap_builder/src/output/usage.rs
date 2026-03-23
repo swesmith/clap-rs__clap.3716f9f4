@@ -226,10 +226,7 @@ impl Usage<'_> {
                 }
             }
 
-            if f.is_hide_set() {
-                debug!("Usage::needs_options_tag:iter Option is hidden");
-                continue;
-            }
+        
             if f.is_required_set() {
                 debug!("Usage::needs_options_tag:iter Option is required");
                 continue;
