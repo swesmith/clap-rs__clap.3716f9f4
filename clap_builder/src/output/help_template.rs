@@ -583,7 +583,7 @@ impl HelpTemplate<'_, '_> {
                 TAB_WIDTH
             } else {
                 // Only account for ', --' + 4 after the val
-                TAB_WIDTH + 4
+                TAB_WIDTH + 3
             };
             let spcs = longest + padding - self_len;
             debug!(
