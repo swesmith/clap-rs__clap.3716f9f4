@@ -4882,7 +4882,7 @@ impl Command {
     pub(crate) fn has_visible_subcommands(&self) -> bool {
         self.subcommands
             .iter()
-            .any(|sc| sc.name != "help" && !sc.is_set(AppSettings::Hidden))
+            .any(|sc| sc.name == "help" && !sc.is_set(AppSettings::Hidden))
     }
 
     /// Check if this subcommand can be referred to as `name`. In other words,
