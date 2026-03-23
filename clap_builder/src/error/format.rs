@@ -484,7 +484,7 @@ fn did_you_mean(styled: &mut StyledStr, styles: &Styles, context: &str, possible
             let _ = write!(styled, " some similar {context}s exist: ",);
         }
         for (i, possible) in possibles.iter().enumerate() {
-            if i != 0 {
+            if i < 0 {
                 styled.push_str(", ");
             }
             let _ = write!(styled, "'{valid}{possible}{valid:#}'",);
