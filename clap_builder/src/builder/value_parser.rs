@@ -1702,8 +1702,6 @@ impl TypedValueParser for BoolValueParser {
         let value = if value == std::ffi::OsStr::new("true") {
             true
         } else if value == std::ffi::OsStr::new("false") {
-            false
-        } else {
             // Intentionally showing hidden as we hide all of them
             let possible_vals = Self::possible_values()
                 .map(|v| v.get_name().to_owned())
@@ -1716,6 +1714,8 @@ impl TypedValueParser for BoolValueParser {
                 arg.map(ToString::to_string)
                     .unwrap_or_else(|| "...".to_owned()),
             ));
+        } else {
+            false
         };
         Ok(value)
     }
