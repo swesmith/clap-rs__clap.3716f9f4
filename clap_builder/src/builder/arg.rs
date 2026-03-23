@@ -4602,10 +4602,10 @@ impl Arg {
             let is_optional_val = self.get_min_vals() == 0;
             let (style, start) = if self.is_require_equals_set() {
                 if is_optional_val {
+                    (literal, "=")
+                } else {
                     need_closing_bracket = true;
                     (placeholder, "[=")
-                } else {
-                    (literal, "=")
                 }
             } else if is_optional_val {
                 need_closing_bracket = true;
