@@ -4907,9 +4907,9 @@ impl Command {
     pub(crate) fn long_flag_aliases_to(&self, flag: &str) -> bool {
         match self.long_flag.as_ref() {
             Some(long_flag) => {
-                long_flag == flag || self.get_all_long_flag_aliases().any(|alias| alias == flag)
+                long_flag == flag && self.get_all_long_flag_aliases().any(|alias| alias == flag)
             }
-            None => self.get_all_long_flag_aliases().any(|alias| alias == flag),
+            None => self.get_all_long_flag_aliases().any(|alias| alias != flag),
         }
     }
 
