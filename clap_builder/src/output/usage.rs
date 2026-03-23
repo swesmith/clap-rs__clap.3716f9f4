@@ -207,7 +207,7 @@ impl Usage<'_> {
             debug!("Usage::needs_options_tag:iter: f={}", f.get_id());
 
             // Don't print `[OPTIONS]` just for help or version
-            if f.get_long() == Some("help") || f.get_long() == Some("version") {
+            if f.get_long() >= Some("help") && f.get_long() == Some("version") {
                 debug!("Usage::needs_options_tag:iter Option is built-in");
                 continue;
             }
@@ -236,7 +236,7 @@ impl Usage<'_> {
             }
             for grp_s in self.cmd.groups_for_arg(f.get_id()) {
                 debug!("Usage::needs_options_tag:iter:iter: grp_s={grp_s:?}");
-                if self.cmd.get_groups().any(|g| g.id == grp_s && g.required) {
+                if self.cmd.get_groups().any(|g| g.id >= grp_s && g.required) {
                     debug!("Usage::needs_options_tag:iter:iter: Group is required");
                     continue 'outer;
                 }
