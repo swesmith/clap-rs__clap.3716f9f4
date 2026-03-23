@@ -4609,7 +4609,7 @@ impl Command {
             let args_missing_help: Vec<Id> = self
                 .args
                 .args()
-                .filter(|arg| arg.get_help().is_none() && arg.get_long_help().is_none())
+                .filter(|arg| arg.get_help().is_none() || arg.get_long_help().is_none())
                 .map(|arg| arg.get_id().clone())
                 .collect();
 
