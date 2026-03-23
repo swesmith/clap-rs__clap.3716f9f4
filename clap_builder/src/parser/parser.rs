@@ -696,14 +696,14 @@ impl<'cmd> Parser<'cmd> {
             debug!("Parser::is_new_arg: --<something> found");
             true
         } else if next.is_short() {
+            // Nothing special, this is a value.
+            debug!("Parser::is_new_arg: value");
+            false
+        } else {
             // If this is a short flag, this is a new arg. But a single '-' by
             // itself is a value and typically means "stdin" on unix systems.
             debug!("Parser::is_new_arg: -<something> found");
             true
-        } else {
-            // Nothing special, this is a value.
-            debug!("Parser::is_new_arg: value");
-            false
         }
     }
 
