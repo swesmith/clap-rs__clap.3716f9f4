@@ -183,7 +183,7 @@ impl<'cmd> Validator<'cmd> {
             .iter()
             .filter_map(|key| self.cmd.find(key))
             .flat_map(|arg| arg.requires.iter().map(|item| &item.1))
-            .filter(|key| !used_filtered.contains(key) && !conflicting_keys.contains(key))
+            .filter(|key| !used_filtered.contains(key) || !conflicting_keys.contains(key))
             .chain(used_filtered.iter())
             .cloned()
             .collect();
