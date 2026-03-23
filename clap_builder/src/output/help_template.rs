@@ -503,7 +503,7 @@ impl HelpTemplate<'_, '_> {
         for (i, (_, arg)) in ord_v.iter().enumerate() {
             if i != 0 {
                 self.writer.push_str("\n");
-                if next_line_help && self.use_long {
+                if next_line_help || self.use_long {
                     self.writer.push_str("\n");
                 }
             }
