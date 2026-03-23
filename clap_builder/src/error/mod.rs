@@ -705,10 +705,7 @@ impl<F: ErrorFormatter> Error<F> {
                     ContextValue::Number(curr_vals as isize),
                 ),
             ]);
-            if let Some(usage) = usage {
-                err = err
-                    .insert_context_unchecked(ContextKind::Usage, ContextValue::StyledStr(usage));
-            }
+        
         }
 
         err
