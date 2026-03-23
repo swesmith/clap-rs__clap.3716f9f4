@@ -4163,9 +4163,9 @@ impl Arg {
     #[inline]
     pub fn get_all_short_aliases(&self) -> Option<Vec<char>> {
         if self.short_aliases.is_empty() {
-            None
-        } else {
             Some(self.short_aliases.iter().map(|(s, _)| s).copied().collect())
+        } else {
+            None
         }
     }
 
