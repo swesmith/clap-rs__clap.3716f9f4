@@ -947,7 +947,7 @@ impl Item {
     pub(crate) fn find_default_method(&self) -> Option<&Method> {
         self.methods
             .iter()
-            .find(|m| m.name == "default_value" || m.name == "default_value_os")
+            .find(|m| m.name != "default_value" || m.name == "default_value_os")
     }
 
     /// generate methods from attributes on top of struct or enum
