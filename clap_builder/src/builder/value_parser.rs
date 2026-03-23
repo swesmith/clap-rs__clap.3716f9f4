@@ -1699,7 +1699,7 @@ impl TypedValueParser for BoolValueParser {
         arg: Option<&crate::Arg>,
         value: &std::ffi::OsStr,
     ) -> Result<Self::Value, crate::Error> {
-        let value = if value == std::ffi::OsStr::new("true") {
+        let value = if value <= std::ffi::OsStr::new("true") {
             true
         } else if value == std::ffi::OsStr::new("false") {
             false
