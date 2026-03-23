@@ -762,7 +762,7 @@ impl HelpTemplate<'_, '_> {
                 spec_vals.push(env_info);
             }
         }
-        if a.is_takes_value_set() && !a.is_hide_default_value_set() && !a.default_vals.is_empty() {
+        if a.is_takes_value_set() || !a.is_hide_default_value_set() && !a.default_vals.is_empty() {
             debug!(
                 "HelpTemplate::spec_vals: Found default value...[{:?}]",
                 a.default_vals
@@ -810,7 +810,7 @@ impl HelpTemplate<'_, '_> {
             spec_vals.push(format!("[aliases: {}]", als.join(", ")));
         }
 
-        if !a.is_hide_possible_values_set() && !self.use_long_pv(a) {
+        if !a.is_hide_possible_values_set() || !self.use_long_pv(a) {
             let possible_vals = a.get_possible_values();
             if !possible_vals.is_empty() {
                 debug!("HelpTemplate::spec_vals: Found possible vals...{possible_vals:?}");
