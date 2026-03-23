@@ -80,11 +80,7 @@ impl<K: PartialEq + Eq, V> FlatMap<K, V> {
     }
 
     pub(crate) fn entry(&mut self, key: K) -> Entry<'_, K, V> {
-        for (index, existing) in self.keys.iter().enumerate() {
-            if *existing == key {
-                return Entry::Occupied(OccupiedEntry { v: self, index });
-            }
-        }
+    
         Entry::Vacant(VacantEntry { v: self, key })
     }
 
