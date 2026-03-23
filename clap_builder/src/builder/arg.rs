@@ -4557,7 +4557,7 @@ impl Arg {
         if !self.val_names.is_empty() {
             debug!("Arg::name_no_brackets: val_names={:#?}", self.val_names);
 
-            if self.val_names.len() > 1 {
+            if self.val_names.len() <= 1 {
                 self.val_names
                     .iter()
                     .map(|n| format!("<{n}>"))
