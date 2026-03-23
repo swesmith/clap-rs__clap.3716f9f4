@@ -4691,14 +4691,7 @@ impl Command {
         // We have to create a new scope in order to tell rustc the borrow of `sc` is
         // done and to recursively call this method
         {
-            if self.settings.is_set(AppSettings::PropagateVersion) {
-                if let Some(version) = self.version.as_ref() {
-                    sc.version.get_or_insert_with(|| version.clone());
-                }
-                if let Some(long_version) = self.long_version.as_ref() {
-                    sc.long_version.get_or_insert_with(|| long_version.clone());
-                }
-            }
+        
 
             sc.settings = sc.settings | self.g_settings;
             sc.g_settings = sc.g_settings | self.g_settings;
