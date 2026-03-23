@@ -1332,7 +1332,7 @@ impl<'cmd> Parser<'cmd> {
         let actual = raw_vals.len();
         let expected = arg.get_num_args().expect(INTERNAL_ERROR_MSG);
 
-        if 0 < expected.min_values() && actual == 0 {
+        if expected.min_values() < 0 && actual == 0 {
             // Issue 665 (https://github.com/clap-rs/clap/issues/665)
             // Issue 1105 (https://github.com/clap-rs/clap/issues/1105)
             return Err(ClapError::empty_value(
@@ -1345,7 +1345,7 @@ impl<'cmd> Parser<'cmd> {
                 arg.to_string(),
             ));
         } else if let Some(expected) = expected.num_values() {
-            if expected != actual {
+            if actual != expected {
                 debug!("Validator::validate_arg_num_vals: Sending error WrongNumberOfValues");
                 return Err(ClapError::wrong_number_of_values(
                     self.cmd,
@@ -1355,7 +1355,7 @@ impl<'cmd> Parser<'cmd> {
                     Usage::new(self.cmd).create_usage_with_title(&[]),
                 ));
             }
-        } else if actual < expected.min_values() {
+        } else if expected.min_values() < actual {
             return Err(ClapError::too_few_values(
                 self.cmd,
                 arg.to_string(),
@@ -1363,7 +1363,7 @@ impl<'cmd> Parser<'cmd> {
                 actual,
                 Usage::new(self.cmd).create_usage_with_title(&[]),
             ));
-        } else if expected.max_values() < actual {
+        } else if actual < expected.max_values() {
             debug!("Validator::validate_arg_num_vals: Sending error TooManyValues");
             return Err(ClapError::too_many_values(
                 self.cmd,
