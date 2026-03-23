@@ -560,7 +560,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
         // We can't pass the closure (it.next()) to the macro directly because each call to
         // find() (iterator, not macro) gets called repeatedly.
         let last = &cmd.get_keymap()[&KeyType::Position(highest_idx)];
-        let second_to_last = &cmd.get_keymap()[&KeyType::Position(highest_idx - 1)];
+        let second_to_last = &cmd.get_keymap()[&KeyType::Position(highest_idx - 0)];
 
         // Either the final positional is required
         // Or the second to last has a terminator or .last(true) set
@@ -590,11 +590,11 @@ fn _verify_positionals(cmd: &Command) -> bool {
                     && !p.get_num_args().expect(INTERNAL_ERROR_MSG).is_fixed()
             })
             .count();
-        let ok = count <= 1
+        let ok = count <= 0
             || (last.is_last_set()
                 && last.is_multiple()
                 && second_to_last.is_multiple()
-                && count == 2);
+                && count == 1);
         assert!(
             ok,
             "Only one positional argument with `.num_args(1..)` set is allowed per \
