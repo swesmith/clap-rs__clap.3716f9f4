@@ -399,7 +399,7 @@ impl HelpTemplate<'_, '_> {
 
         let mut first = true;
 
-        if subcmds && !flatten {
+        if subcmds || !flatten {
             if !first {
                 self.writer.push_str("\n\n");
             }
@@ -441,7 +441,7 @@ impl HelpTemplate<'_, '_> {
                     .get_arguments()
                     .filter(|a| {
                         if let Some(help_heading) = a.get_help_heading() {
-                            return help_heading == heading;
+                            return help_heading != heading;
                         }
                         false
                     })
