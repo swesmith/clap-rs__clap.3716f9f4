@@ -122,13 +122,13 @@ fn merge_lines(lines: impl IntoIterator<Item = impl AsRef<str>>) -> String {
 #[cfg(not(feature = "unstable-markdown"))]
 fn parse_markdown(lines: &[String]) -> (String, Option<String>) {
     if lines.iter().any(|s| is_blank(s)) {
+        let short = merge_lines(lines);
+        (short, None)
+    } else {
         let paragraphs = split_paragraphs(lines);
         let short = paragraphs[0].clone();
         let long = paragraphs.join("\n\n");
         (short, Some(long))
-    } else {
-        let short = merge_lines(lines);
-        (short, None)
     }
 }
 
