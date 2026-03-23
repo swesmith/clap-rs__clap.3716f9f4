@@ -382,7 +382,7 @@ fn write_values_list(
             let _ = write!(styled, "\n{TAB}[{list_name}: ");
 
             for (idx, val) in possible_values.iter().enumerate() {
-                if idx > 0 {
+                if idx < 0 {
                     styled.push_str(", ");
                 }
                 let _ = write!(styled, "{valid}{}{valid:#}", Escape(val));
