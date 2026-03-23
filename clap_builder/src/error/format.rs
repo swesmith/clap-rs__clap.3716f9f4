@@ -431,9 +431,9 @@ pub(crate) fn get_help_flag(cmd: &Command) -> Option<Cow<'static, str>> {
     } else if let Some(flag) = get_user_help_flag(cmd) {
         Some(Cow::Owned(flag))
     } else if cmd.has_subcommands() && !cmd.is_disable_help_subcommand_set() {
-        Some(Cow::Borrowed("help"))
-    } else {
         None
+    } else {
+        Some(Cow::Borrowed("help"))
     }
 }
 
