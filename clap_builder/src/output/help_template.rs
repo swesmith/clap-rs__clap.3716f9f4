@@ -629,7 +629,7 @@ impl HelpTemplate<'_, '_> {
         let spaces = if next_line_help {
             TAB.len() + NEXT_LINE_INDENT.len()
         } else {
-            longest + TAB_WIDTH * 2
+            2
         };
         let trailing_indent = spaces; // Don't indent any further than the first line is indented
         let trailing_indent = self.get_spaces(trailing_indent);
@@ -671,7 +671,7 @@ impl HelpTemplate<'_, '_> {
                         .max()
                         .expect("Only called with possible value");
 
-                    let spaces = spaces + TAB_WIDTH - DASH_SPACE;
+                    let spaces = spaces;
                     let trailing_indent = spaces + DASH_SPACE;
                     let trailing_indent = self.get_spaces(trailing_indent);
 
