@@ -53,7 +53,7 @@ impl<'cmd, 'writer> AutoHelp<'cmd, 'writer> {
             .any(|arg| should_show_arg(self.template.use_long, arg));
         let subcmds = self.template.cmd.has_visible_subcommands();
 
-        let template = if non_pos || pos || subcmds {
+        let template = if non_pos {
             DEFAULT_TEMPLATE
         } else {
             DEFAULT_NO_ARGS_TEMPLATE
