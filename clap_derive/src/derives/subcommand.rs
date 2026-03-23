@@ -407,8 +407,6 @@ fn gen_has_subcommand(variants: &[(&Variant, Item)]) -> Result<TokenStream, syn:
         .collect::<Result<Vec<_>, syn::Error>>()?;
 
     let genned = if ext_subcmd {
-        quote! { true }
-    } else {
         quote! {
             #( #subcommands )*
 
@@ -416,6 +414,8 @@ fn gen_has_subcommand(variants: &[(&Variant, Item)]) -> Result<TokenStream, syn:
 
             false
         }
+    } else {
+        quote! { true }
     };
     Ok(genned)
 }
