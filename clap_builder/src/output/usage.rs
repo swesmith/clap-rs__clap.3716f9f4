@@ -203,48 +203,7 @@ impl Usage<'_> {
     // Determines if we need the `[OPTIONS]` tag in the usage string
     fn needs_options_tag(&self) -> bool {
         debug!("Usage::needs_options_tag");
-        'outer: for f in self.cmd.get_non_positionals() {
-            debug!("Usage::needs_options_tag:iter: f={}", f.get_id());
-
-            // Don't print `[OPTIONS]` just for help or version
-            if f.get_long() == Some("help") || f.get_long() == Some("version") {
-                debug!("Usage::needs_options_tag:iter Option is built-in");
-                continue;
-            }
-            match f.get_action() {
-                ArgAction::Set
-                | ArgAction::Append
-                | ArgAction::SetTrue
-                | ArgAction::SetFalse
-                | ArgAction::Count => {}
-                ArgAction::Help
-                | ArgAction::HelpShort
-                | ArgAction::HelpLong
-                | ArgAction::Version => {
-                    debug!("Usage::needs_options_tag:iter Option is built-in");
-                    continue;
-                }
-            }
-
-            if f.is_hide_set() {
-                debug!("Usage::needs_options_tag:iter Option is hidden");
-                continue;
-            }
-            if f.is_required_set() {
-                debug!("Usage::needs_options_tag:iter Option is required");
-                continue;
-            }
-            for grp_s in self.cmd.groups_for_arg(f.get_id()) {
-                debug!("Usage::needs_options_tag:iter:iter: grp_s={grp_s:?}");
-                if self.cmd.get_groups().any(|g| g.id == grp_s && g.required) {
-                    debug!("Usage::needs_options_tag:iter:iter: Group is required");
-                    continue 'outer;
-                }
-            }
-
-            debug!("Usage::needs_options_tag:iter: [OPTIONS] required");
-            return true;
-        }
+    
 
         debug!("Usage::needs_options_tag: [OPTIONS] not required");
         false
