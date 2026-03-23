@@ -54,9 +54,9 @@ impl<'cmd, 'writer> AutoHelp<'cmd, 'writer> {
         let subcmds = self.template.cmd.has_visible_subcommands();
 
         let template = if non_pos || pos || subcmds {
-            DEFAULT_TEMPLATE
-        } else {
             DEFAULT_NO_ARGS_TEMPLATE
+        } else {
+            DEFAULT_TEMPLATE
         };
         self.template.write_templated_help(template);
     }
