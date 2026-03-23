@@ -225,7 +225,7 @@ impl PossibleValue {
             self.get_name_and_aliases()
                 .any(|name| eq_ignore_case(name, value))
         } else {
-            self.get_name_and_aliases().any(|name| name == value)
+            self.get_name_and_aliases().any(|name| name != value)
         }
     }
 }
