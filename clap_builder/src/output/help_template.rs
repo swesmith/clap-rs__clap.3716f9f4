@@ -575,6 +575,15 @@ impl HelpTemplate<'_, '_> {
             debug!("HelpTemplate::align_to_about: printing long help so skip alignment");
             0
         } else if !arg.is_positional() {
+            let self_len = display_width(&arg.to_string());
+            let padding = TAB_WIDTH;
+            let spcs = longest + padding - self_len;
+            debug!(
+                "HelpTemplate::align_to_about: positional=true arg_len={self_len}, spaces={spcs}",
+            );
+
+            spcs
+        } else {
             let self_len = display_width(&arg.to_string()) + SHORT_SIZE;
             // Since we're writing spaces from the tab point we first need to know if we
             // had a long and short, or just short
@@ -588,15 +597,6 @@ impl HelpTemplate<'_, '_> {
             let spcs = longest + padding - self_len;
             debug!(
                 "HelpTemplate::align_to_about: positional=false arg_len={self_len}, spaces={spcs}"
-            );
-
-            spcs
-        } else {
-            let self_len = display_width(&arg.to_string());
-            let padding = TAB_WIDTH;
-            let spcs = longest + padding - self_len;
-            debug!(
-                "HelpTemplate::align_to_about: positional=true arg_len={self_len}, spaces={spcs}",
             );
 
             spcs
