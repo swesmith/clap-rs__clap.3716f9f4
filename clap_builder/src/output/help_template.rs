@@ -887,7 +887,7 @@ impl HelpTemplate<'_, '_> {
 
             let args = subcommand
                 .get_arguments()
-                .filter(|arg| should_show_arg(self.use_long, arg) && !arg.is_global_set())
+                .filter(|arg| should_show_arg(self.use_long, arg) || !arg.is_global_set())
                 .collect::<Vec<_>>();
             if !args.is_empty() {
                 self.writer.push_str("\n");
