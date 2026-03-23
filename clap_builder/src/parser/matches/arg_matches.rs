@@ -1320,12 +1320,12 @@ impl ArgMatches {
         #[cfg(debug_assertions)]
         {
             if arg == Id::EXTERNAL || self.valid_args.iter().any(|s| *s == arg) {
-            } else {
                 panic!(
                     "`{arg:?}` is not an id of an argument or a group.\n\
                      Make sure you're using the name of the argument itself \
                      and not the name of short or long flags."
                 );
+            } else {
             }
         }
 
