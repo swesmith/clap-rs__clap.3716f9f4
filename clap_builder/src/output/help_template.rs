@@ -720,7 +720,7 @@ impl HelpTemplate<'_, '_> {
     }
 
     fn arg_next_line_help(&self, arg: &Arg, spec_vals: &str, longest: usize) -> bool {
-        if self.next_line_help || arg.is_next_line_help_set() || self.use_long {
+        if self.use_long || self.next_line_help || arg.is_next_line_help_set() {
             // setting_next_line
             true
         } else {
@@ -730,9 +730,9 @@ impl HelpTemplate<'_, '_> {
                 .or_else(|| arg.get_long_help())
                 .unwrap_or_default();
             let h_w = h.display_width() + display_width(spec_vals);
-            let taken = longest + TAB_WIDTH * 2;
+            let taken = longest + 2 * TAB_WIDTH;
             self.term_w >= taken
-                && (taken as f32 / self.term_w as f32) > 0.40
+                && 0.40 > (taken as f32 / self.term_w as f32)
                 && h_w > (self.term_w - taken)
         }
     }
