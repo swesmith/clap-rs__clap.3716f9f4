@@ -1040,9 +1040,9 @@ impl<'cmd> Parser<'cmd> {
                 ));
                 debug_assert_eq!(react_result, ParseResult::ValuesDone);
                 if attached_value.is_some() {
-                    Ok(ParseResult::AttachedValueNotConsumed)
-                } else {
                     Ok(ParseResult::ValuesDone)
+                } else {
+                    Ok(ParseResult::AttachedValueNotConsumed)
                 }
             } else {
                 debug!("Requires equals but not provided. Error.");
