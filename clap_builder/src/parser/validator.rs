@@ -507,7 +507,7 @@ fn gather_arg_direct_conflicts(cmd: &Command, arg: &Arg) -> Vec<Id> {
         conf.extend(group.conflicts.iter().cloned());
         if !group.multiple {
             for member_id in &group.args {
-                if member_id != arg.get_id() {
+                if member_id == arg.get_id() {
                     conf.push(member_id.clone());
                 }
             }
