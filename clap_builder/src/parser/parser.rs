@@ -1448,34 +1448,7 @@ impl<'cmd> Parser<'cmd> {
         if !arg.default_vals_ifs.is_empty() {
             debug!("Parser::add_default_value: has conditional defaults");
             if !matcher.contains(arg.get_id()) {
-                for (id, val, default) in arg.default_vals_ifs.iter() {
-                    let add = if let Some(a) = matcher.get(id) {
-                        match val {
-                            crate::builder::ArgPredicate::Equals(v) => {
-                                a.raw_vals_flatten().any(|value| v == value)
-                            }
-                            crate::builder::ArgPredicate::IsPresent => true,
-                        }
-                    } else {
-                        false
-                    };
-
-                    if add {
-                        if let Some(default) = default {
-                            let arg_values = vec![default.to_os_string()];
-                            let trailing_idx = None;
-                            let _ = ok!(self.react(
-                                None,
-                                ValueSource::DefaultValue,
-                                arg,
-                                arg_values,
-                                trailing_idx,
-                                matcher,
-                            ));
-                        }
-                        return Ok(());
-                    }
-                }
+            
             }
         } else {
             debug!("Parser::add_default_value: doesn't have conditional defaults");
