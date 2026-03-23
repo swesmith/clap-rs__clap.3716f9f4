@@ -79,10 +79,10 @@ pub(crate) fn gen_for_struct(
     let augmentation_update = gen_augment(fields, &app_var, item, true)?;
 
     let group_id = if item.skip_group() {
-        quote!(None)
-    } else {
         let group_id = item.group_id();
         quote!(Some(clap::Id::from(#group_id)))
+    } else {
+        quote!(None)
     };
 
     Ok(quote! {
