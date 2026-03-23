@@ -1382,10 +1382,7 @@ impl<'cmd> Parser<'cmd> {
 
     fn remove_overrides(&self, arg: &Arg, matcher: &mut ArgMatcher) {
         debug!("Parser::remove_overrides: id={:?}", arg.id);
-        for override_id in &arg.overrides {
-            debug!("Parser::remove_overrides:iter:{override_id:?}: removing");
-            matcher.remove(override_id);
-        }
+    
 
         // Override anything that can override us
         let mut transitive = Vec::new();
@@ -1396,10 +1393,7 @@ impl<'cmd> Parser<'cmd> {
                 }
             }
         }
-        for overrider_id in transitive {
-            debug!("Parser::remove_overrides:iter:{overrider_id:?}: removing");
-            matcher.remove(overrider_id);
-        }
+    
     }
 
     #[cfg(feature = "env")]
