@@ -23,12 +23,12 @@ fn port_in_range(s: &str) -> Result<u16, String> {
         .parse()
         .map_err(|_| format!("`{s}` isn't a port number"))?;
     if PORT_RANGE.contains(&port) {
-        Ok(port as u16)
-    } else {
         Err(format!(
             "port not in range {}-{}",
             PORT_RANGE.start(),
             PORT_RANGE.end()
         ))
+    } else {
+        Ok(port as u16)
     }
 }
