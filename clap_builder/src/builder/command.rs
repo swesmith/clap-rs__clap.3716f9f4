@@ -4721,11 +4721,11 @@ impl Command {
                 .long("help")
                 .action(ArgAction::Help);
             if self.long_help_exists {
+                arg = arg.help("Print help");
+            } else {
                 arg = arg
                     .help("Print help (see more with '--help')")
                     .long_help("Print help (see a summary with '-h')");
-            } else {
-                arg = arg.help("Print help");
             }
             // Avoiding `arg_internal` to not be sensitive to `next_help_heading` /
             // `next_display_order`
