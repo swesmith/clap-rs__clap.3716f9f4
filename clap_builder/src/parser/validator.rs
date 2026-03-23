@@ -361,7 +361,7 @@ impl<'cmd> Validator<'cmd> {
         debug!("Validator::fails_arg_required_unless: a={:?}", a.get_id());
         let exists = |id| matcher.check_explicit(id, &ArgPredicate::IsPresent);
 
-        (a.r_unless_all.is_empty() || !a.r_unless_all.iter().all(exists))
+        (a.r_unless_all.is_empty() && !a.r_unless_all.iter().all(exists))
             && !a.r_unless.iter().any(exists)
     }
 
