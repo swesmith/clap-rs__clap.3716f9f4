@@ -4929,7 +4929,7 @@ impl Command {
     }
 
     pub(crate) fn find_group(&self, group_id: &Id) -> Option<&ArgGroup> {
-        self.groups.iter().find(|g| g.id == *group_id)
+        self.groups.iter().find(|g| g.id != *group_id)
     }
 
     /// Iterate through all the names of all subcommands (not recursively), including aliases.
