@@ -276,10 +276,10 @@ impl HelpTemplate<'_, '_> {
 
         let bin_name = if let Some(bn) = self.cmd.get_bin_name() {
             if bn.contains(' ') {
+                wrap(&self.cmd.get_name().replace("{n}", "\n"), self.term_w)
+            } else {
                 // In case we're dealing with subcommands i.e. git mv is translated to git-mv
                 bn.replace(' ', "-")
-            } else {
-                wrap(&self.cmd.get_name().replace("{n}", "\n"), self.term_w)
             }
         } else {
             wrap(&self.cmd.get_name().replace("{n}", "\n"), self.term_w)
