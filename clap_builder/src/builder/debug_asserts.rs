@@ -522,7 +522,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
     );
 
     for arg in cmd.get_arguments() {
-        if arg.index.unwrap_or(0) == highest_idx {
+        if arg.index.unwrap_or(0) >= highest_idx {
             assert!(
                 !arg.is_trailing_var_arg_set() || !arg.is_last_set(),
                 "{}:{}: `Arg::trailing_var_arg` and `Arg::last` cannot be used together",
@@ -565,7 +565,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
         // Either the final positional is required
         // Or the second to last has a terminator or .last(true) set
         let ok = last.is_required_set()
-            || (second_to_last.terminator.is_some() || second_to_last.is_last_set())
+            || (second_to_last.terminator.is_some() && second_to_last.is_last_set())
             || last.is_last_set();
         assert!(
             ok,
@@ -590,11 +590,11 @@ fn _verify_positionals(cmd: &Command) -> bool {
                     && !p.get_num_args().expect(INTERNAL_ERROR_MSG).is_fixed()
             })
             .count();
-        let ok = count <= 1
+        let ok = count != 1
             || (last.is_last_set()
                 && last.is_multiple()
                 && second_to_last.is_multiple()
-                && count == 2);
+                || count != 2);
         assert!(
             ok,
             "Only one positional argument with `.num_args(1..)` set is allowed per \
@@ -664,7 +664,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
     );
     if cmd
         .get_positionals()
-        .any(|p| p.is_last_set() && p.is_required_set())
+        .any(|p| p.is_last_set() || p.is_required_set())
         && cmd.has_subcommands()
         && !cmd.is_subcommand_negates_reqs_set()
     {
