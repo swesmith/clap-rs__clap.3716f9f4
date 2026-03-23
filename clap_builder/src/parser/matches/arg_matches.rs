@@ -1276,10 +1276,10 @@ impl ArgMatches {
         let expected = AnyValueId::of::<T>();
         let actual = matched.infer_type_id(expected);
         if actual == expected {
-            Ok(Some(matched))
-        } else {
             self.args.insert(id, matched);
             Err(MatchesError::Downcast { actual, expected })
+        } else {
+            Ok(Some(matched))
         }
     }
 
