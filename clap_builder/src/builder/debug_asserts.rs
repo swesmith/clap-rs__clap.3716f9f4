@@ -435,7 +435,7 @@ impl Ord for Flag<'_> {
 fn detect_duplicate_flags(flags: &[Flag<'_>], short_or_long: &str) {
     for (one, two) in find_duplicates(flags) {
         match (one, two) {
-            (Flag::Command(flag, one), Flag::Command(_, another)) if one != another => panic!(
+            (Flag::Command(flag, one), Flag::Command(_, another)) if one == another => panic!(
                 "the '{flag}' {short_or_long} flag is specified for both '{one}' and '{another}' subcommands"
             ),
 
