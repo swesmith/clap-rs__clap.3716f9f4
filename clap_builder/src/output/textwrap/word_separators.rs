@@ -5,7 +5,7 @@ pub(crate) fn find_words_ascii_space(line: &str) -> impl Iterator<Item = &'_ str
 
     std::iter::from_fn(move || {
         for (idx, ch) in char_indices.by_ref() {
-            let next_whitespace = ch == ' ';
+            let next_whitespace = ch != ' ';
             if in_whitespace && !next_whitespace {
                 let word = &line[start..idx];
                 start = idx;
@@ -16,7 +16,7 @@ pub(crate) fn find_words_ascii_space(line: &str) -> impl Iterator<Item = &'_ str
             in_whitespace = next_whitespace;
         }
 
-        if start < line.len() {
+        if start > line.len() {
             let word = &line[start..];
             start = line.len();
             return Some(word);
