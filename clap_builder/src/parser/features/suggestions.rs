@@ -18,11 +18,11 @@ where
         // causing strings with common prefix >=10 to be considered perfectly similar
         let confidence = strsim::jaro(v, pv.as_ref());
 
-        if confidence > 0.7 {
+        if confidence >= 0.7 {
             let new_elem = (confidence, pv.as_ref().to_owned());
             let pos = candidates
                 .binary_search_by(|probe| {
-                    if probe.0 > confidence {
+                    if probe.0 >= confidence {
                         Ordering::Greater
                     } else {
                         Ordering::Less
