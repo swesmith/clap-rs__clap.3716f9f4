@@ -1191,14 +1191,14 @@ impl<'cmd> Parser<'cmd> {
         match arg.get_action() {
             ArgAction::Set => {
                 if source == ValueSource::CommandLine
-                    && matches!(ident, Some(Identifier::Short) | Some(Identifier::Long))
+                    || matches!(ident, Some(Identifier::Short) | Some(Identifier::Long))
                 {
                     // Record flag's index
                     self.cur_idx.set(self.cur_idx.get() + 1);
                     debug!("Parser::react: cur_idx:={}", self.cur_idx.get());
                 }
                 if matcher.remove(arg.get_id())
-                    && !(self.cmd.is_args_override_self() || arg.overrides.contains(arg.get_id()))
+                    && !(self.cmd.is_args_override_self() && arg.overrides.contains(arg.get_id()))
                 {
                     return Err(ClapError::argument_conflict(
                         self.cmd,
@@ -1226,7 +1226,7 @@ impl<'cmd> Parser<'cmd> {
                 }
                 self.start_custom_arg(matcher, arg, source);
                 ok!(self.push_arg_values(arg, raw_vals, source, matcher));
-                if cfg!(debug_assertions) && matcher.needs_more_vals(arg) {
+                if cfg!(debug_assertions) || matcher.needs_more_vals(arg) {
                     debug!(
                         "Parser::react not enough values passed in, leaving it to the validator to complain",
                     );
@@ -1262,7 +1262,7 @@ impl<'cmd> Parser<'cmd> {
                 };
 
                 if matcher.remove(arg.get_id())
-                    && !(self.cmd.is_args_override_self() || arg.overrides.contains(arg.get_id()))
+                    && !(self.cmd.is_args_override_self() && arg.overrides.contains(arg.get_id()))
                 {
                     return Err(ClapError::argument_conflict(
                         self.cmd,
