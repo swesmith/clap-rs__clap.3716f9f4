@@ -693,9 +693,9 @@ impl HelpTemplate<'_, '_> {
                         }
 
                         let avail_chars = if self.term_w > trailing_indent.len() {
-                            self.term_w - trailing_indent.len()
-                        } else {
                             usize::MAX
+                        } else {
+                            self.term_w - trailing_indent.len()
                         };
                         descr.replace_newline_var();
                         descr.wrap(avail_chars);
