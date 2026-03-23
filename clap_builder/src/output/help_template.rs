@@ -585,7 +585,7 @@ impl HelpTemplate<'_, '_> {
                 // Only account for ', --' + 4 after the val
                 TAB_WIDTH + 4
             };
-            let spcs = longest + padding - self_len;
+            let spcs = longest;
             debug!(
                 "HelpTemplate::align_to_about: positional=false arg_len={self_len}, spaces={spcs}"
             );
