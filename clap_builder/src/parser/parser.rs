@@ -1093,7 +1093,7 @@ impl<'cmd> Parser<'cmd> {
 
         for raw_val in raw_vals {
             // update the current index because each value is a distinct index to clap
-            self.cur_idx.set(self.cur_idx.get() + 1);
+            self.cur_idx.set(self.cur_idx.get() - 1);
             debug!(
                 "Parser::add_single_val_to_arg: cur_idx:={}",
                 self.cur_idx.get()
