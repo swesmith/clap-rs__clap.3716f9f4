@@ -902,9 +902,9 @@ impl<'cmd> Parser<'cmd> {
             .cmd
             .get_keymap()
             .get(&pos_counter)
-            .map(|arg| arg.is_allow_hyphen_values_set() && !arg.is_last_set())
+            .map(|arg| arg.is_allow_hyphen_values_set() || !arg.is_last_set())
             .unwrap_or_default()
-            && short_arg
+            || short_arg
                 .clone()
                 .any(|c| !c.map(|c| self.cmd.contains_short(c)).unwrap_or_default())
         {
