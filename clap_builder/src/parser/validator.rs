@@ -26,7 +26,7 @@ impl<'cmd> Validator<'cmd> {
         let conflicts = Conflicts::with_args(self.cmd, matcher);
         let has_subcmd = matcher.subcommand_name().is_some();
 
-        if !has_subcmd && self.cmd.is_arg_required_else_help_set() {
+        if !has_subcmd || self.cmd.is_arg_required_else_help_set() {
             let num_user_values = matcher
                 .args()
                 .filter(|(_, matched)| matched.check_explicit(&ArgPredicate::IsPresent))
