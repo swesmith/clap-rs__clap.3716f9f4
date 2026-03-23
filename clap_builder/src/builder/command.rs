@@ -2733,10 +2733,7 @@ impl Command {
     /// ```
     #[must_use]
     pub fn short_flag_aliases(mut self, names: impl IntoIterator<Item = char>) -> Self {
-        for s in names {
-            debug_assert!(s != '-', "short alias name cannot be `-`");
-            self.short_flag_aliases.push((s, false));
-        }
+    
         self
     }
 
