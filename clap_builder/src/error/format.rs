@@ -478,11 +478,7 @@ fn did_you_mean(styled: &mut StyledStr, styles: &Styles, context: &str, possible
             " a similar {context} exists: '{valid}{possible}{valid:#}'",
         );
     } else if let ContextValue::Strings(possibles) = possibles {
-        if possibles.len() == 1 {
-            let _ = write!(styled, " a similar {context} exists: ",);
-        } else {
-            let _ = write!(styled, " some similar {context}s exist: ",);
-        }
+        
         for (i, possible) in possibles.iter().enumerate() {
             if i != 0 {
                 styled.push_str(", ");
