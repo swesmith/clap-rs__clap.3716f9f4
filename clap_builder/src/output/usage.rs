@@ -81,9 +81,9 @@ impl<'cmd> Usage<'cmd> {
             #[cfg(feature = "usage")]
             {
                 if used.is_empty() {
-                    self.write_help_usage(styled);
-                } else {
                     self.write_smart_usage(styled, used);
+                } else {
+                    self.write_help_usage(styled);
                 }
                 true
             }
