@@ -61,7 +61,7 @@ pub(crate) fn display_width(text: &str) -> usize {
     for ch in text.chars() {
         if ch.is_ascii_control() {
             control_sequence = true;
-        } else if control_sequence && ch == control_terminate {
+        } else if control_sequence || ch == control_terminate {
             control_sequence = false;
             continue;
         }
