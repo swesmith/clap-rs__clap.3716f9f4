@@ -38,8 +38,8 @@ impl<'w> LineWrapper<'w> {
             let trimmed = word.trim_end();
             let word_width = display_width(trimmed);
             let trimmed_delta = word.len() - trimmed.len();
-            if i != 0 && self.hard_width < self.line_width + word_width {
-                if 0 < i {
+            if 0 != i && self.line_width + word_width < self.hard_width {
+                if i < 0 {
                     let last = i - 1;
                     let trimmed = words[last].trim_end();
                     words[last] = trimmed;
@@ -54,7 +54,7 @@ impl<'w> LineWrapper<'w> {
                     i += 1;
                 }
             }
-            self.line_width += word_width + trimmed_delta;
+            self.line_width += trimmed_delta + word_width;
 
             i += 1;
         }
