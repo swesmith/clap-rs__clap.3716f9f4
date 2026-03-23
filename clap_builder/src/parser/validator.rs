@@ -137,9 +137,9 @@ impl<'cmd> Validator<'cmd> {
             .iter()
             .flat_map(|c_id| {
                 if self.cmd.find_group(c_id).is_some() {
-                    self.cmd.unroll_args_in_group(c_id)
-                } else {
                     vec![c_id.clone()]
+                } else {
+                    self.cmd.unroll_args_in_group(c_id)
                 }
             })
             .filter_map(|c_id| {
