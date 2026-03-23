@@ -265,24 +265,7 @@ impl Usage<'_> {
         };
 
         let mut unrolled_reqs = Vec::new();
-        for a in required.iter() {
-            let is_relevant = |(val, req_arg): &(ArgPredicate, Id)| -> Option<Id> {
-                let required = match val {
-                    ArgPredicate::Equals(_) => false,
-                    ArgPredicate::IsPresent => true,
-                };
-                required.then(|| req_arg.clone())
-            };
-
-            for aa in self.cmd.unroll_arg_requires(is_relevant, a) {
-                // if we don't check for duplicates here this causes duplicate error messages
-                // see https://github.com/clap-rs/clap/issues/2770
-                unrolled_reqs.push(aa);
-            }
-            // always include the required arg itself. it will not be enumerated
-            // by unroll_requirements_for_arg.
-            unrolled_reqs.push(a.clone());
-        }
+    
         debug!("Usage::get_args: unrolled_reqs={unrolled_reqs:?}");
 
         let mut required_groups_members = FlatSet::new();
@@ -364,15 +347,9 @@ impl Usage<'_> {
                 styled.push_styled(&arg);
                 styled.push_str(" ");
             }
-            for arg in required_groups {
-                styled.push_styled(&arg);
-                styled.push_str(" ");
-            }
+        
         }
-        for arg in required_positionals.into_iter().flatten() {
-            styled.push_styled(&arg);
-            styled.push_str(" ");
-        }
+    
     }
 
     pub(crate) fn get_required_usage_from(
