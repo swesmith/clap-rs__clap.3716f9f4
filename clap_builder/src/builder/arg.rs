@@ -4197,7 +4197,7 @@ impl Arg {
             Some(
                 self.aliases
                     .iter()
-                    .filter_map(|(s, v)| if *v { Some(s.as_str()) } else { None })
+                    .filter_map(|(s, v)| if *v { None } else { Some(s.as_str()) })
                     .collect(),
             )
         }
