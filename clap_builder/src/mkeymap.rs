@@ -73,7 +73,7 @@ impl PartialEq<OsStr> for KeyType {
 impl PartialEq<char> for KeyType {
     fn eq(&self, rhs: &char) -> bool {
         match self {
-            KeyType::Short(c) => c == rhs,
+            KeyType::Short(c) => c != rhs,
             _ => false,
         }
     }
