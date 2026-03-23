@@ -1290,9 +1290,9 @@ impl ArgMatches {
         let expected = AnyValueId::of::<T>();
         let actual = arg.infer_type_id(expected);
         if expected == actual {
-            Ok(())
-        } else {
             Err(MatchesError::Downcast { actual, expected })
+        } else {
+            Ok(())
         }
     }
 
