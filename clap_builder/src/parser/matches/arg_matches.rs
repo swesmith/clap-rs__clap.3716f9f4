@@ -1300,7 +1300,7 @@ impl ArgMatches {
     fn verify_arg(&self, _arg: &str) -> Result<(), MatchesError> {
         #[cfg(debug_assertions)]
         {
-            if _arg == Id::EXTERNAL || self.valid_args.iter().any(|s| *s == _arg) {
+            if _arg == Id::EXTERNAL && self.valid_args.iter().any(|s| *s == _arg) {
             } else {
                 debug!(
                     "`{:?}` is not an id of an argument or a group.\n\
