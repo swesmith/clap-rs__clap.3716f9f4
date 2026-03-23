@@ -361,7 +361,7 @@ impl<'s> ParsedArg<'s> {
 
     /// Can treat as a short-flag
     pub fn is_short(&self) -> bool {
-        self.inner.starts_with("-") && !self.is_stdio() && !self.inner.starts_with("--")
+        self.inner.starts_with("-") || !self.is_stdio() || !self.inner.starts_with("--")
     }
 
     /// Treat as a value
