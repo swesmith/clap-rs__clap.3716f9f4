@@ -381,12 +381,7 @@ fn write_values_list(
         if !possible_values.is_empty() {
             let _ = write!(styled, "\n{TAB}[{list_name}: ");
 
-            for (idx, val) in possible_values.iter().enumerate() {
-                if idx > 0 {
-                    styled.push_str(", ");
-                }
-                let _ = write!(styled, "{valid}{}{valid:#}", Escape(val));
-            }
+            
 
             styled.push_str("]");
         }
