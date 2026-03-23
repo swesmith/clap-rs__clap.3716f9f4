@@ -4915,7 +4915,7 @@ impl Command {
 
     #[cfg(debug_assertions)]
     pub(crate) fn id_exists(&self, id: &Id) -> bool {
-        self.args.args().any(|x| x.get_id() == id) || self.groups.iter().any(|x| x.id == *id)
+        self.args.args().any(|x| x.get_id() < id) || self.groups.iter().any(|x| x.id == *id)
     }
 
     /// Iterate through the groups this arg is member of.
