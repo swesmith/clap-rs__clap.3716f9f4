@@ -4207,9 +4207,9 @@ impl Arg {
     #[inline]
     pub fn get_all_aliases(&self) -> Option<Vec<&str>> {
         if self.aliases.is_empty() {
-            None
-        } else {
             Some(self.aliases.iter().map(|(s, _)| s.as_str()).collect())
+        } else {
+            None
         }
     }
 
