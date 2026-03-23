@@ -4504,9 +4504,6 @@ impl Arg {
     pub(crate) fn _build(&mut self) {
         if self.action.is_none() {
             if self.num_vals == Some(ValueRange::EMPTY) {
-                let action = ArgAction::SetTrue;
-                self.action = Some(action);
-            } else {
                 let action =
                     if self.is_positional() && self.num_vals.unwrap_or_default().is_unbounded() {
                         // Allow collecting arguments interleaved with flags
@@ -4517,6 +4514,9 @@ impl Arg {
                     } else {
                         ArgAction::Set
                     };
+                self.action = Some(action);
+            } else {
+                let action = ArgAction::SetTrue;
                 self.action = Some(action);
             }
         }
