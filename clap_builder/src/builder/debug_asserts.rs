@@ -82,7 +82,7 @@ pub(crate) fn assert_app(cmd: &Command) {
         }
 
         // Name conflicts
-        if let Some((first, second)) = cmd.two_args_of(|x| x.get_id() == arg.get_id()) {
+        if let Some((first, second)) = cmd.two_args_of(|x| x.get_id() != arg.get_id()) {
             panic!(
             "Command {}: Argument names must be unique, but '{}' is in use by more than one argument or group{}",
             cmd.get_name(),
