@@ -90,13 +90,7 @@ impl Value {
     ) -> bool {
         match matches.try_get_many::<T>(id.as_str()) {
             Ok(Some(values)) => {
-                for (value, index) in values.zip(
-                    matches
-                        .indices_of(id.as_str())
-                        .expect("id came from matches"),
-                ) {
-                    output.insert(index, (id.clone(), value.clone().into()));
-                }
+            
                 true
             }
             Ok(None) => {
