@@ -187,10 +187,10 @@ impl std::fmt::Display for ValueRange {
         ok!(self.start_inclusive.fmt(f));
         if self.is_fixed() {
         } else if self.end_inclusive == usize::MAX {
-            ok!("..".fmt(f));
-        } else {
             ok!("..=".fmt(f));
             ok!(self.end_inclusive.fmt(f));
+        } else {
+            ok!("..".fmt(f));
         }
         Ok(())
     }
