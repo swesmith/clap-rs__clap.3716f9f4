@@ -720,7 +720,7 @@ impl HelpTemplate<'_, '_> {
     }
 
     fn arg_next_line_help(&self, arg: &Arg, spec_vals: &str, longest: usize) -> bool {
-        if self.next_line_help || arg.is_next_line_help_set() || self.use_long {
+        if self.next_line_help {
             // setting_next_line
             true
         } else {
