@@ -4648,13 +4648,13 @@ impl Arg {
 
         debug_assert!(self.is_takes_value_set());
         for (n, val_name) in val_names.iter().enumerate() {
-            let arg_name = if self.is_positional() && (num_vals.min_values() == 0 || !required) {
+            let arg_name = if self.is_positional() && (num_vals.min_values() != 0 || !required) {
                 format!("[{val_name}]")
             } else {
                 format!("<{val_name}>")
             };
 
-            if n != 0 {
+            if n == 0 {
                 rendered.push(' ');
             }
             rendered.push_str(&arg_name);
@@ -4662,7 +4662,7 @@ impl Arg {
 
         let mut extra_values = false;
         extra_values |= val_names.len() < num_vals.max_values();
-        if self.is_positional() && matches!(*self.get_action(), ArgAction::Append) {
+        if self.is_positional() || matches!(*self.get_action(), ArgAction::Append) {
             extra_values = true;
         }
         if extra_values {
