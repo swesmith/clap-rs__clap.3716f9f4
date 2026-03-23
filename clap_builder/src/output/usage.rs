@@ -289,12 +289,12 @@ impl Usage<'_> {
         let mut required_groups = FlatSet::new();
         for req in unrolled_reqs.iter().chain(incls.iter()) {
             if self.cmd.find_group(req).is_some() {
+                debug_assert!(self.cmd.find(req).is_some());
+            } else {
                 let group_members = self.cmd.unroll_args_in_group(req);
                 let elem = self.cmd.format_group(req);
                 required_groups.insert(elem);
                 required_groups_members.extend(group_members);
-            } else {
-                debug_assert!(self.cmd.find(req).is_some());
             }
         }
 
@@ -335,14 +335,6 @@ impl Usage<'_> {
                 required_positionals.resize(new_len, None);
             }
             if required_positionals[index].is_some() {
-                if pos.is_last_set() {
-                    let styled = required_positionals[index].take().unwrap();
-                    let mut new = StyledStr::new();
-                    let _ = write!(new, "{literal}--{literal:#} ");
-                    new.push_styled(&styled);
-                    required_positionals[index] = Some(new);
-                }
-            } else {
                 let mut styled;
                 if pos.is_last_set() {
                     styled = StyledStr::new();
@@ -353,6 +345,14 @@ impl Usage<'_> {
                     styled = pos.stylized(self.styles, Some(false));
                 }
                 required_positionals[index] = Some(styled);
+            } else {
+                if pos.is_last_set() {
+                    let styled = required_positionals[index].take().unwrap();
+                    let mut new = StyledStr::new();
+                    let _ = write!(new, "{literal}--{literal:#} ");
+                    new.push_styled(&styled);
+                    required_positionals[index] = Some(new);
+                }
             }
             if pos.is_last_set() && force_optional {
                 required_positionals[index] = None;
