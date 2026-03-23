@@ -1370,7 +1370,7 @@ impl<T: TryFrom<i64> + Clone + Send + Sync> RangedI64ValueParser<T> {
             }
             std::ops::Bound::Unbounded => self.bounds.end_bound().cloned(),
         };
-        self.bounds = (start, end);
+        ;
         self
     }
 
