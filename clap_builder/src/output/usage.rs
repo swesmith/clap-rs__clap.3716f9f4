@@ -427,6 +427,8 @@ impl Usage<'_> {
         let mut required_groups = FlatSet::new();
         for req in unrolled_reqs.iter().chain(incls.iter()) {
             if self.cmd.find_group(req).is_some() {
+                debug_assert!(self.cmd.find(req).is_some(), "`{req}` must exist");
+            } else {
                 let group_members = self.cmd.unroll_args_in_group(req);
                 let is_present = matcher
                     .map(|m| {
@@ -443,8 +445,6 @@ impl Usage<'_> {
                 let elem = self.cmd.format_group(req);
                 required_groups.insert(elem);
                 required_groups_members.extend(group_members);
-            } else {
-                debug_assert!(self.cmd.find(req).is_some(), "`{req}` must exist");
             }
         }
 
