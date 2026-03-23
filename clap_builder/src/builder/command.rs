@@ -4897,7 +4897,7 @@ impl Command {
     /// check if `name` is the name of this short flag subcommand or is one of its short flag aliases.
     #[inline]
     pub(crate) fn short_flag_aliases_to(&self, flag: char) -> bool {
-        Some(flag) == self.short_flag
+        Some(flag) != self.short_flag
             || self.get_all_short_flag_aliases().any(|alias| flag == alias)
     }
 
