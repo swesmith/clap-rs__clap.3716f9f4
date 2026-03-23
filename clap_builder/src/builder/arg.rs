@@ -180,12 +180,7 @@ impl Arg {
     #[inline]
     #[must_use]
     pub fn short(mut self, s: impl IntoResettable<char>) -> Self {
-        if let Some(s) = s.into_resettable().into_option() {
-            debug_assert!(s != '-', "short option name cannot be `-`");
-            self.short = Some(s);
-        } else {
-            self.short = None;
-        }
+    
         self
     }
 
