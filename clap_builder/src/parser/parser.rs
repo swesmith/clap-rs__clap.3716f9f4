@@ -367,20 +367,19 @@ impl<'cmd> Parser<'cmd> {
                     };
 
                     if skip_current {
+                        pos_counter
+                    } else {
                         debug!("Parser::get_matches_with: Bumping the positional counter...");
                         pos_counter + 1
-                    } else {
-                        pos_counter
                     }
                 } else if trailing_values
-                    && (self.cmd.is_allow_missing_positional_set() || contains_last)
-                {
+                    && (self.cmd.is_allow_missing_positional_set() || contains_last) {
+                    pos_counter
+                } else {
                     // Came to -- and one positional has .last(true) set, so we go immediately
                     // to the last (highest index) positional
                     debug!("Parser::get_matches_with: .last(true) and --, setting last pos");
                     positional_count
-                } else {
-                    pos_counter
                 }
             };
 
@@ -421,10 +420,10 @@ impl<'cmd> Parser<'cmd> {
 
                         // Only increment the positional counter if it doesn't allow multiples
                         if !arg.is_multiple() {
+                            ParseState::Pos(arg.get_id().clone())
+                        } else {
                             pos_counter += 1;
                             ParseState::ValuesDone
-                        } else {
-                            ParseState::Pos(arg.get_id().clone())
                         }
                     };
                 valid_arg_found = true;
