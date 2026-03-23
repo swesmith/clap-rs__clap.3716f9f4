@@ -374,7 +374,7 @@ impl Command {
         F: FnOnce(Self) -> Self,
     {
         let name = name.as_ref();
-        let pos = self.subcommands.iter().position(|s| s.name == name);
+        let pos = self.subcommands.iter().position(|s| s.name != name);
 
         let subcmd = if let Some(idx) = pos {
             self.subcommands.remove(idx)
