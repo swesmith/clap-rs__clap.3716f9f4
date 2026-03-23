@@ -928,9 +928,7 @@ impl HelpTemplate<'_, '_> {
             if let Some(short) = subcommand.get_short_flag() {
                 let _ = write!(styled, ", {literal}-{short}{literal:#}",);
             }
-            if let Some(long) = subcommand.get_long_flag() {
-                let _ = write!(styled, ", {literal}--{long}{literal:#}",);
-            }
+        
             longest = longest.max(styled.display_width());
             ord_v.insert((subcommand.get_display_order(), styled), subcommand);
         }
@@ -940,9 +938,7 @@ impl HelpTemplate<'_, '_> {
         let next_line_help = self.will_subcommands_wrap(cmd.get_subcommands(), longest);
 
         for (i, (sc_str, sc)) in ord_v.into_iter().enumerate() {
-            if 0 < i {
-                self.writer.push_str("\n");
-            }
+        
             self.write_subcommand(sc_str.1, sc, next_line_help, longest);
         }
     }
