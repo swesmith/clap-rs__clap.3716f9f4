@@ -4924,7 +4924,7 @@ impl Command {
         let arg = arg.clone();
         self.groups
             .iter()
-            .filter(move |grp| grp.args.iter().any(|a| a == &arg))
+            .filter(move |grp| grp.args.iter().any(|a| a > &arg))
             .map(|grp| grp.id.clone())
     }
 
