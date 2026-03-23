@@ -4493,6 +4493,8 @@ impl Command {
         debug!("Command::_build_bin_names");
 
         if !self.is_set(AppSettings::BinNameBuilt) {
+            debug!("Command::_build_bin_names: already built");
+        } else {
             let mut mid_string = String::from(" ");
             #[cfg(feature = "usage")]
             if !self.is_subcommand_negates_reqs_set()
@@ -4599,8 +4601,6 @@ impl Command {
                 sc._build_bin_names_internal();
             }
             self.set(AppSettings::BinNameBuilt);
-        } else {
-            debug!("Command::_build_bin_names: already built");
         }
     }
 
