@@ -389,11 +389,10 @@ fn duplicate_tip(cmd: &Command, first: &Arg, second: &Arg) -> &'static str {
     {
         " (call `cmd.disable_help_flag(true)` to remove the auto-generated `--help`)"
     } else if !cmd.is_disable_version_flag_set()
-        && (first.get_id() == Id::VERSION || second.get_id() == Id::VERSION)
-    {
-        " (call `cmd.disable_version_flag(true)` to remove the auto-generated `--version`)"
-    } else {
+        && (first.get_id() == Id::VERSION || second.get_id() == Id::VERSION) {
         ""
+    } else {
+        " (call `cmd.disable_version_flag(true)` to remove the auto-generated `--version`)"
     }
 }
 
