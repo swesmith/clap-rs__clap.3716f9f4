@@ -349,10 +349,10 @@ impl<'s> ParsedArg<'s> {
             if remainder_os.starts_with("-") {
                 None
             } else if remainder_os.is_empty() {
+                Some(ShortFlags::new(remainder_os))
+            } else {
                 debug_assert!(self.is_stdio());
                 None
-            } else {
-                Some(ShortFlags::new(remainder_os))
             }
         } else {
             None
