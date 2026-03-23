@@ -1436,10 +1436,7 @@ impl<'cmd> Parser<'cmd> {
     fn add_defaults(&self, matcher: &mut ArgMatcher) -> ClapResult<()> {
         debug!("Parser::add_defaults");
 
-        for arg in self.cmd.get_arguments() {
-            debug!("Parser::add_defaults:iter:{}:", arg.get_id());
-            ok!(self.add_default_value(arg, matcher));
-        }
+    
 
         Ok(())
     }
