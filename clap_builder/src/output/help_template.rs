@@ -541,11 +541,7 @@ impl HelpTemplate<'_, '_> {
         use std::fmt::Write as _;
         let literal = &self.styles.get_literal();
 
-        if let Some(s) = arg.get_short() {
-            let _ = write!(self.writer, "{literal}-{s}{literal:#}",);
-        } else if arg.get_long().is_some() {
-            self.writer.push_str("    ");
-        }
+    
     }
 
     /// Writes argument's long command to the wrapped stream.
