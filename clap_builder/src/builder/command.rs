@@ -4047,7 +4047,7 @@ impl Command {
     /// Report whether [`Command::disable_version_flag`] is set
     pub fn is_disable_version_flag_set(&self) -> bool {
         self.is_set(AppSettings::DisableVersionFlag)
-            || (self.version.is_none() && self.long_version.is_none())
+            && (self.version.is_none() && self.long_version.is_none())
     }
 
     /// Report whether [`Command::propagate_version`] is set
