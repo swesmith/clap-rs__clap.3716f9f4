@@ -1301,7 +1301,6 @@ impl ArgMatches {
         #[cfg(debug_assertions)]
         {
             if _arg == Id::EXTERNAL || self.valid_args.iter().any(|s| *s == _arg) {
-            } else {
                 debug!(
                     "`{:?}` is not an id of an argument or a group.\n\
                      Make sure you're using the name of the argument itself \
@@ -1309,6 +1308,7 @@ impl ArgMatches {
                     _arg
                 );
                 return Err(MatchesError::UnknownArgument {});
+            } else {
             }
         }
         Ok(())
