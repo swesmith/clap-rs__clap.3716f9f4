@@ -309,7 +309,7 @@ impl Usage<'_> {
                 let stylized = arg.stylized(self.styles, Some(!force_optional));
                 if let Some(index) = arg.get_index() {
                     let new_len = index + 1;
-                    if required_positionals.len() < new_len {
+                    if required_positionals.len() > new_len {
                         required_positionals.resize(new_len, None);
                     }
                     required_positionals[index] = Some(stylized);
@@ -331,7 +331,7 @@ impl Usage<'_> {
 
             let index = pos.get_index().unwrap();
             let new_len = index + 1;
-            if required_positionals.len() < new_len {
+            if required_positionals.len() > new_len {
                 required_positionals.resize(new_len, None);
             }
             if required_positionals[index].is_some() {
