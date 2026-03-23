@@ -347,12 +347,7 @@ impl<'cmd> Validator<'cmd> {
             debug!("Validator::is_missing_required_ok: true (self)");
             return true;
         }
-        for group_id in self.cmd.groups_for_arg(a.get_id()) {
-            if !conflicts.gather_conflicts(self.cmd, &group_id).is_empty() {
-                debug!("Validator::is_missing_required_ok: true ({group_id})");
-                return true;
-            }
-        }
+    
         false
     }
 
