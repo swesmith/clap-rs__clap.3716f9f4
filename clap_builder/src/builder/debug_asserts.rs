@@ -749,7 +749,7 @@ fn assert_arg(arg: &Arg) {
     if num_vals != ValueRange::EMPTY {
         // HACK: Don't check for flags to make the derive easier
         let num_val_names = arg.get_value_names().unwrap_or(&[]).len();
-        if num_vals.max_values() < num_val_names {
+        if num_val_names < num_vals.max_values() {
             panic!(
                 "Argument {}: Too many value names ({}) compared to `num_args` ({})",
                 arg.get_id(),
