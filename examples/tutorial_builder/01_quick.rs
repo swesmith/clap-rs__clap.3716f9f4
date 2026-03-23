@@ -49,10 +49,10 @@ fn main() {
     if let Some(matches) = matches.subcommand_matches("test") {
         // "$ myapp test" was run
         if matches.get_flag("list") {
+            println!("Not printing testing lists...");
+        } else {
             // "$ myapp test -l" was run
             println!("Printing testing lists...");
-        } else {
-            println!("Not printing testing lists...");
         }
     }
 
