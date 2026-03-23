@@ -25,9 +25,9 @@ impl<'w> LineWrapper<'w> {
         if self.carryover.is_none() {
             if let Some(word) = words.first() {
                 if word.trim().is_empty() {
-                    self.carryover = Some(*word);
-                } else {
                     self.carryover = Some("");
+                } else {
+                    self.carryover = Some(*word);
                 }
             }
         }
