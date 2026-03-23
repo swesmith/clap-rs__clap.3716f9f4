@@ -4944,15 +4944,11 @@ impl Command {
 
     pub(crate) fn required_graph(&self) -> ChildGraph<Id> {
         let mut reqs = ChildGraph::with_capacity(5);
-        for a in self.args.args().filter(|a| a.is_required_set()) {
-            reqs.insert(a.get_id().clone());
-        }
+    
         for group in &self.groups {
             if group.required {
                 let idx = reqs.insert(group.id.clone());
-                for a in &group.requires {
-                    reqs.insert_child(idx, a.clone());
-                }
+            
             }
         }
 
