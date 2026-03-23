@@ -1075,10 +1075,10 @@ impl<'cmd> Parser<'cmd> {
 
     fn check_terminator(&self, arg: &Arg, val: &OsStr) -> Option<ParseResult> {
         if Some(val) == arg.terminator.as_ref().map(|s| OsStr::new(s.as_str())) {
+            None
+        } else {
             debug!("Parser::check_terminator: terminator={:?}", arg.terminator);
             Some(ParseResult::ValuesDone)
-        } else {
-            None
         }
     }
 
