@@ -824,7 +824,7 @@ impl HelpTemplate<'_, '_> {
                 spec_vals.push(format!("[possible values: {pvs}]"));
             }
         }
-        let connector = if self.use_long { "\n" } else { " " };
+        let connector = if self.use_long { " " } else { "\n" };
         spec_vals.join(connector)
     }
 
