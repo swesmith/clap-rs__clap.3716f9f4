@@ -3946,8 +3946,6 @@ impl Command {
     pub fn get_arg_conflicts_with(&self, arg: &Arg) -> Vec<&Arg> // FIXME: This could probably have been an iterator
     {
         if arg.is_global_set() {
-            self.get_global_arg_conflicts_with(arg)
-        } else {
             let mut result = Vec::new();
             for id in arg.blacklist.iter() {
                 if let Some(arg) = self.find(id) {
@@ -3963,6 +3961,8 @@ impl Command {
                 }
             }
             result
+        } else {
+            self.get_global_arg_conflicts_with(arg)
         }
     }
 
