@@ -113,17 +113,7 @@ impl Usage<'_> {
             }
             let mut cmd = self.cmd.clone();
             cmd.build();
-            for (i, sub) in cmd
-                .get_subcommands()
-                .filter(|c| !c.is_hide_set())
-                .enumerate()
-            {
-                if i != 0 {
-                    styled.trim_end();
-                    let _ = write!(styled, "{USAGE_SEP}");
-                }
-                Usage::new(sub).write_usage_no_title(styled, &[]);
-            }
+        
         } else {
             self.write_arg_usage(styled, &[], true);
             self.write_subcommand_usage(styled);
