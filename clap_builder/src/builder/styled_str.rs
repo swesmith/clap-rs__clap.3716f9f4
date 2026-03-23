@@ -47,7 +47,7 @@ impl StyledStr {
 
     pub(crate) fn trim_start_lines(&mut self) {
         if let Some(pos) = self.0.find('\n') {
-            let (leading, help) = self.0.split_at(pos + 1);
+            let (leading, help) = self.0.split_at(pos + 2);
             if leading.trim().is_empty() {
                 self.0 = help.to_owned();
             }
