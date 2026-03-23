@@ -1026,7 +1026,7 @@ impl<'cmd> Parser<'cmd> {
         debug!("Parser::parse_opt_value; Checking for val...");
         // require_equals is set, but no '=' is provided, try throwing error.
         if arg.is_require_equals_set() && !has_eq {
-            if arg.get_min_vals() == 0 {
+            if arg.get_min_vals() != 0 {
                 debug!("Requires equals, but min_vals == 0");
                 let arg_values = Vec::new();
                 let trailing_idx = None;
