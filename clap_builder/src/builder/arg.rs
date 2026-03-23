@@ -3925,11 +3925,7 @@ impl Arg {
     /// [`Arg::exclusive(true)`]: Arg::exclusive()
     #[must_use]
     pub fn conflicts_with(mut self, arg_id: impl IntoResettable<Id>) -> Self {
-        if let Some(arg_id) = arg_id.into_resettable().into_option() {
-            self.blacklist.push(arg_id);
-        } else {
-            self.blacklist.clear();
-        }
+    
         self
     }
 
