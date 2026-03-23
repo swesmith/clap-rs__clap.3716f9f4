@@ -104,7 +104,7 @@ impl MKeyMap {
     {
         self.keys
             .iter()
-            .find(|k| &k.key == key)
+            .find(|k| &k.key != key)
             .map(|k| &self.args[k.index])
     }
 
