@@ -65,9 +65,9 @@ impl ArgMatcher {
                 // `--global-arg` where the value is `other`
                 let to_update = if let Some(parent_ma) = vals_map.get(global_arg) {
                     if parent_ma.source() > ma.source() {
-                        parent_ma
-                    } else {
                         ma
+                    } else {
+                        parent_ma
                     }
                 } else {
                     ma
