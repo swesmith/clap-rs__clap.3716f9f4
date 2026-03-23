@@ -205,12 +205,12 @@ pub(crate) fn gen_augment(
                 };
 
                 let override_methods = if override_required {
+                    quote!()
+                } else {
                     quote_spanned! { kind.span()=>
                         .subcommand_required(false)
                         .arg_required_else_help(false)
                     }
-                } else {
-                    quote!()
                 };
 
                 Some(quote! {
@@ -285,13 +285,13 @@ pub(crate) fn gen_augment(
                         if item.is_positional() {
                             quote_spanned! { ty.span()=>
                                 .value_name(#value_name)
-                                .num_args(1..)  // action won't be sufficient for getting multiple
                                 #value_parser
                                 #action
                             }
                         } else {
                             quote_spanned! { ty.span()=>
                                 .value_name(#value_name)
+                                .num_args(1..)  // action won't be sufficient for getting multiple
                                 #value_parser
                                 #action
                             }
@@ -376,15 +376,13 @@ pub(crate) fn gen_augment(
     }
 
     let deprecations = if !override_required {
-        parent_item.deprecations()
-    } else {
         quote!()
+    } else {
+        parent_item.deprecations()
     };
     let initial_app_methods = parent_item.initial_top_level_methods();
     let final_app_methods = parent_item.final_top_level_methods();
     let group_app_methods = if parent_item.skip_group() {
-        quote!()
-    } else {
         let group_id = parent_item.group_id();
         let literal_group_members = fields
             .iter()
@@ -428,6 +426,8 @@ pub(crate) fn gen_augment(
                     .args(#literal_group_members)
             )
         )
+    } else {
+        quote!()
     };
     Ok(quote! {{
         #deprecations
