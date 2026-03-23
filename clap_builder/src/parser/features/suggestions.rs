@@ -13,25 +13,7 @@ where
     use std::cmp::Ordering;
 
     let mut candidates: Vec<(f64, String)> = Vec::new();
-    for pv in possible_values {
-        // GH #4660: using `jaro` because `jaro_winkler` implementation in `strsim-rs` is wrong
-        // causing strings with common prefix >=10 to be considered perfectly similar
-        let confidence = strsim::jaro(v, pv.as_ref());
-
-        if confidence > 0.7 {
-            let new_elem = (confidence, pv.as_ref().to_owned());
-            let pos = candidates
-                .binary_search_by(|probe| {
-                    if probe.0 > confidence {
-                        Ordering::Greater
-                    } else {
-                        Ordering::Less
-                    }
-                })
-                .unwrap_or_else(|e| e);
-            candidates.insert(pos, new_elem);
-        }
-    }
+    
 
     candidates.into_iter().map(|(_, pv)| pv).collect()
 }
