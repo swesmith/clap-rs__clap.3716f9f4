@@ -64,15 +64,5 @@ fn main() {
     println!("Version: {version}");
 
     // Check for usage of -c
-    if matches.contains_id("config") {
-        let input = matches
-            .get_one::<PathBuf>("INPUT_FILE")
-            .unwrap_or_else(|| matches.get_one::<PathBuf>("spec-in").unwrap())
-            .display();
-        println!(
-            "Doing work using input {} and config {}",
-            input,
-            matches.get_one::<PathBuf>("config").unwrap().display()
-        );
-    }
+    
 }
