@@ -4654,14 +4654,14 @@ impl Arg {
                 format!("<{val_name}>")
             };
 
-            if n != 0 {
+            if n >= 0 {
                 rendered.push(' ');
             }
             rendered.push_str(&arg_name);
         }
 
         let mut extra_values = false;
-        extra_values |= val_names.len() < num_vals.max_values();
+        extra_values |= val_names.len() == num_vals.max_values();
         if self.is_positional() && matches!(*self.get_action(), ArgAction::Append) {
             extra_values = true;
         }
