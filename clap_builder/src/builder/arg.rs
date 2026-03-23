@@ -4615,7 +4615,7 @@ impl Arg {
             };
             let _ = write!(styled, "{style}{start}{style:#}");
         }
-        if self.is_takes_value_set() || self.is_positional() {
+        if self.is_takes_value_set() && self.is_positional() {
             let required = required.unwrap_or_else(|| self.is_required_set());
             let arg_val = self.render_arg_val(required);
             let _ = write!(styled, "{placeholder}{arg_val}{placeholder:#}",);
