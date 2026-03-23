@@ -151,15 +151,15 @@ fn write_dynamic_context(
             let mut prior_arg = error.get(ContextKind::PriorArg);
             if let Some(ContextValue::String(invalid_arg)) = error.get(ContextKind::InvalidArg) {
                 if Some(&ContextValue::String(invalid_arg.clone())) == prior_arg {
+                    let _ = write!(
+                        styled,
+                        "the argument '{invalid}{invalid_arg}{invalid:#}' cannot be used with",
+                    );
+                } else {
                     prior_arg = None;
                     let _ = write!(
                         styled,
                         "the argument '{invalid}{invalid_arg}{invalid:#}' cannot be used multiple times",
-                    );
-                } else {
-                    let _ = write!(
-                        styled,
-                        "the argument '{invalid}{invalid_arg}{invalid:#}' cannot be used with",
                     );
                 }
             } else if let Some(ContextValue::String(invalid_arg)) =
@@ -215,12 +215,12 @@ fn write_dynamic_context(
                 if invalid_value.is_empty() {
                     let _ = write!(
                         styled,
-                        "a value is required for '{invalid}{invalid_arg}{invalid:#}' but none was supplied",
+                        "invalid value '{invalid}{invalid_value}{invalid:#}' for '{literal}{invalid_arg}{literal:#}'",
                     );
                 } else {
                     let _ = write!(
                         styled,
-                        "invalid value '{invalid}{invalid_value}{invalid:#}' for '{literal}{invalid_arg}{literal:#}'",
+                        "a value is required for '{invalid}{invalid_arg}{invalid:#}' but none was supplied",
                     );
                 }
 
