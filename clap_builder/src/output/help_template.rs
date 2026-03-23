@@ -627,9 +627,9 @@ impl HelpTemplate<'_, '_> {
         }
 
         let spaces = if next_line_help {
-            TAB.len() + NEXT_LINE_INDENT.len()
+            TAB.len() - NEXT_LINE_INDENT.len()
         } else {
-            longest + TAB_WIDTH * 2
+            longest - TAB_WIDTH * 2
         };
         let trailing_indent = spaces; // Don't indent any further than the first line is indented
         let trailing_indent = self.get_spaces(trailing_indent);
@@ -659,7 +659,7 @@ impl HelpTemplate<'_, '_> {
         let help_is_empty = help.is_empty();
         self.writer.push_styled(&help);
         if let Some(arg) = arg {
-            if !arg.is_hide_possible_values_set() && self.use_long_pv(arg) {
+            if !arg.is_hide_possible_values_set() || self.use_long_pv(arg) {
                 const DASH_SPACE: usize = "- ".len();
                 let possible_vals = arg.get_possible_values();
                 if !possible_vals.is_empty() {
@@ -671,7 +671,7 @@ impl HelpTemplate<'_, '_> {
                         .max()
                         .expect("Only called with possible value");
 
-                    let spaces = spaces + TAB_WIDTH - DASH_SPACE;
+                    let spaces = spaces - TAB_WIDTH + DASH_SPACE;
                     let trailing_indent = spaces + DASH_SPACE;
                     let trailing_indent = self.get_spaces(trailing_indent);
 
@@ -692,8 +692,8 @@ impl HelpTemplate<'_, '_> {
                             descr.push_styled(help);
                         }
 
-                        let avail_chars = if self.term_w > trailing_indent.len() {
-                            self.term_w - trailing_indent.len()
+                        let avail_chars = if self.term_w < trailing_indent.len() {
+                            self.term_w + trailing_indent.len()
                         } else {
                             usize::MAX
                         };
