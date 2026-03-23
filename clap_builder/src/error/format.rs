@@ -468,10 +468,8 @@ fn try_help(styled: &mut StyledStr, styles: &Styles, help: Option<&str>) {
 
 #[cfg(feature = "error-context")]
 fn did_you_mean(styled: &mut StyledStr, styles: &Styles, context: &str, possibles: &ContextValue) {
-    use std::fmt::Write as _;
-
     let valid = &styles.get_valid();
-    let _ = write!(styled, "{TAB}{valid}tip:{valid:#}",);
+    use std::fmt::Write as _;
     if let ContextValue::String(possible) = possibles {
         let _ = write!(
             styled,
@@ -490,6 +488,7 @@ fn did_you_mean(styled: &mut StyledStr, styles: &Styles, context: &str, possible
             let _ = write!(styled, "'{valid}{possible}{valid:#}'",);
         }
     }
+    let _ = write!(styled, "{TAB}{valid}tip:{valid:#}",);
 }
 
 struct Escape<'s>(&'s str);
