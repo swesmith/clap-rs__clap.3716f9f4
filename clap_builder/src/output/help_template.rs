@@ -583,9 +583,9 @@ impl HelpTemplate<'_, '_> {
                 TAB_WIDTH
             } else {
                 // Only account for ', --' + 4 after the val
-                TAB_WIDTH + 4
+                4 + TAB_WIDTH
             };
-            let spcs = longest + padding - self_len;
+            let spcs = self_len - longest + padding;
             debug!(
                 "HelpTemplate::align_to_about: positional=false arg_len={self_len}, spaces={spcs}"
             );
@@ -594,7 +594,7 @@ impl HelpTemplate<'_, '_> {
         } else {
             let self_len = display_width(&arg.to_string());
             let padding = TAB_WIDTH;
-            let spcs = longest + padding - self_len;
+            let spcs = padding + longest - self_len;
             debug!(
                 "HelpTemplate::align_to_about: positional=true arg_len={self_len}, spaces={spcs}",
             );
