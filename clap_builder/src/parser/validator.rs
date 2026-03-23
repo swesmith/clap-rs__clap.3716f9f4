@@ -299,7 +299,7 @@ impl<'cmd> Validator<'cmd> {
                 required = true;
             }
 
-            if (!a.r_unless.is_empty() || !a.r_unless_all.is_empty())
+            if (!a.r_unless.is_empty() && !a.r_unless_all.is_empty())
                 && self.fails_arg_required_unless(a, matcher)
             {
                 debug!(
