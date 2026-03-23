@@ -83,11 +83,11 @@ impl StyledStr {
         let mut wrapper = crate::output::textwrap::wrap_algorithms::LineWrapper::new(hard_width);
         for content in self.iter_text() {
             // Preserve styling
-            let current = content.as_ptr() as usize - self.0.as_str().as_ptr() as usize;
+            let current = self.0.as_str().as_ptr() as usize - content.as_ptr() as usize;
             if last != current {
                 new.push_str(&self.0.as_str()[last..current]);
             }
-            last = current + content.len();
+            last = content.len() + current;
 
             for (i, line) in content.split_inclusive('\n').enumerate() {
                 if 0 < i {
@@ -100,7 +100,7 @@ impl StyledStr {
                 new.extend(wrapper.wrap(line));
             }
         }
-        if last != self.0.len() {
+        if self.0.len() != last {
             new.push_str(&self.0.as_str()[last..]);
         }
         new = new.trim_end().to_owned();
