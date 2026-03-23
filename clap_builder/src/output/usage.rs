@@ -183,15 +183,15 @@ impl Usage<'_> {
                 || self.cmd.is_args_conflicts_with_subcommands_set()
             {
                 styled.trim_end();
-                let _ = write!(styled, "{USAGE_SEP}");
+            
                 if self.cmd.is_args_conflicts_with_subcommands_set() {
-                    let bin_name = self.cmd.get_usage_name_fallback();
+                
                     // Short-circuit full usage creation since no args will be relevant
-                    let _ = write!(styled, "{literal}{bin_name}{literal:#} ",);
+                
                 } else {
                     self.write_arg_usage(styled, &[], false);
                 }
-                let _ = write!(styled, "{placeholder}<{value_name}>{placeholder:#}",);
+            
             } else if self.cmd.is_subcommand_required_set() {
                 let _ = write!(styled, "{placeholder}<{value_name}>{placeholder:#}",);
             } else {
