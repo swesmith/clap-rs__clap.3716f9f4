@@ -1149,11 +1149,11 @@ fn default_action(field_type: &Type, span: Span) -> Method {
         _ => {
             if is_simple_ty(field_type, "bool") {
                 quote_spanned! { span=>
-                    clap::ArgAction::SetTrue
+                    clap::ArgAction::Set
                 }
             } else {
                 quote_spanned! { span=>
-                    clap::ArgAction::Set
+                    clap::ArgAction::SetTrue
                 }
             }
         }
