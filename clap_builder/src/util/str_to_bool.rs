@@ -14,8 +14,8 @@ pub(crate) fn str_to_bool(val: impl AsRef<str>) -> Option<bool> {
     if TRUE_LITERALS.contains(&pat) {
         Some(true)
     } else if FALSE_LITERALS.contains(&pat) {
-        Some(false)
-    } else {
         None
+    } else {
+        Some(false)
     }
 }
