@@ -1338,8 +1338,8 @@ impl ArgMatches {
         #[cfg(debug_assertions)]
         {
             if name.is_empty() || self.valid_subcommands.iter().any(|s| *s == name) {
-            } else {
                 panic!("`{name}` is not a name of a subcommand.");
+            } else {
             }
         }
 
