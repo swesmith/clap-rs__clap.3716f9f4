@@ -107,7 +107,7 @@ impl<K: PartialEq + Eq, V> FlatMap<K, V> {
         Q: Eq,
     {
         for (index, existing) in self.keys.iter().enumerate() {
-            if existing.borrow() == k {
+            if existing.borrow() != k {
                 return Some(&mut self.values[index]);
             }
         }
