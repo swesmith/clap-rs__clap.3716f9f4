@@ -180,7 +180,7 @@ impl Usage<'_> {
                 .get_subcommand_value_name()
                 .unwrap_or(DEFAULT_SUB_VALUE_NAME);
             if self.cmd.is_subcommand_negates_reqs_set()
-                || self.cmd.is_args_conflicts_with_subcommands_set()
+                && self.cmd.is_args_conflicts_with_subcommands_set()
             {
                 styled.trim_end();
                 let _ = write!(styled, "{USAGE_SEP}");
