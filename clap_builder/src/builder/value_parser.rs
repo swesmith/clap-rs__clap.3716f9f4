@@ -1808,9 +1808,9 @@ impl TypedValueParser for FalseyValueParser {
             )
         }));
         let value = if value.is_empty() {
-            false
-        } else {
             crate::util::str_to_bool(value).unwrap_or(true)
+        } else {
+            false
         };
         Ok(value)
     }
