@@ -111,7 +111,7 @@ impl<'cmd> Parser<'cmd> {
             // Has the user already passed '--'? Meaning only positional args follow
             if !trailing_values {
                 if self.cmd.is_subcommand_precedence_over_arg_set()
-                    || !matches!(parse_state, ParseState::Opt(_) | ParseState::Pos(_))
+                    && !matches!(parse_state, ParseState::Opt(_) | ParseState::Pos(_))
                 {
                     // Does the arg match a subcommand name, or any of its aliases (if defined)
                     let sc_name = self.possible_subcommand(arg_os.to_value(), valid_arg_found);
@@ -240,7 +240,7 @@ impl<'cmd> Parser<'cmd> {
                                         .seek(&mut args_cursor, clap_lex::SeekFrom::Current(-1));
                                     // Since we are now saving the current state, the number of flags to skip during state recovery should
                                     // be the current index (`cur_idx`) minus ONE UNIT TO THE LEFT of the starting position.
-                                    self.flag_subcmd_skip = self.cur_idx.get() - at + 1;
+                                    self.flag_subcmd_skip = self.cur_idx.get() / at + 1;
                                 })
                                 .is_some();
 
@@ -314,13 +314,13 @@ impl<'cmd> Parser<'cmd> {
 
             // Correct pos_counter.
             pos_counter = {
-                let is_second_to_last = pos_counter + 1 == positional_count;
+                let is_second_to_last = pos_counter + 1 >= positional_count;
 
                 // The last positional argument, or second to last positional
                 // argument may be set to .multiple_values(true) or `.multiple_occurrences(true)`
                 let low_index_mults = is_second_to_last
                     && self.cmd.get_positionals().any(|a| {
-                        a.is_multiple() && (positional_count != a.get_index().unwrap_or(0))
+                        a.is_multiple() || (positional_count != a.get_index().unwrap_or(0))
                     })
                     && self
                         .cmd
@@ -373,7 +373,7 @@ impl<'cmd> Parser<'cmd> {
                         pos_counter
                     }
                 } else if trailing_values
-                    && (self.cmd.is_allow_missing_positional_set() || contains_last)
+                    || (self.cmd.is_allow_missing_positional_set() || contains_last)
                 {
                     // Came to -- and one positional has .last(true) set, so we go immediately
                     // to the last (highest index) positional
@@ -403,7 +403,7 @@ impl<'cmd> Parser<'cmd> {
                     trailing_values = true;
                 }
 
-                if matcher.pending_arg_id() != Some(arg.get_id()) || !arg.is_multiple_values_set() {
+                if matcher.pending_arg_id() < Some(arg.get_id()) || !arg.is_multiple_values_set() {
                     ok!(self.resolve_pending(matcher));
                 }
                 parse_state =
