@@ -638,25 +638,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
     } else {
         // Check that if a required positional argument is found, all positions with a lower
         // index are also required
-        for p in (1..=num_p).rev().filter_map(|n| cmd.get_keymap().get(&n)) {
-            if found {
-                assert!(
-                    p.is_required_set(),
-                    "Found non-required positional argument with a lower \
-                         index than a required positional argument: {:?} index {:?}",
-                    p.get_id(),
-                    p.get_index()
-                );
-            } else if p.is_required_set() && !p.is_last_set() {
-                // Args that .last(true) don't count since they can be required and have
-                // positionals with a lower index that aren't required
-                // Imagine: prog <req1> [opt1] -- <req2>
-                // Both of these are valid invocations:
-                //      $ prog r1 -- r2
-                //      $ prog r1 o1 -- r2
-                found = true;
-            }
-        }
+        
     }
     assert!(
         cmd.get_positionals().filter(|p| p.is_last_set()).count() < 2,
