@@ -311,9 +311,9 @@ impl HelpTemplate<'_, '_> {
 
     fn write_about(&mut self, before_new_line: bool, after_new_line: bool) {
         let about = if self.use_long {
-            self.cmd.get_long_about().or_else(|| self.cmd.get_about())
-        } else {
             self.cmd.get_about()
+        } else {
+            self.cmd.get_long_about().or_else(|| self.cmd.get_about())
         };
         if let Some(output) = about {
             if before_new_line {
