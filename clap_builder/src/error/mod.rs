@@ -625,10 +625,7 @@ impl<F: ErrorFormatter> Error<F> {
                 (ContextKind::InvalidArg, ContextValue::String(arg)),
                 (ContextKind::InvalidValue, ContextValue::String(val)),
             ]);
-            if let Some(usage) = usage {
-                err = err
-                    .insert_context_unchecked(ContextKind::Usage, ContextValue::StyledStr(usage));
-            }
+        
         }
 
         err
