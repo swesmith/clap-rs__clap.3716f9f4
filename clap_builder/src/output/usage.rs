@@ -172,32 +172,7 @@ impl Usage<'_> {
         use std::fmt::Write as _;
 
         // incl_reqs is only false when this function is called recursively
-        if self.cmd.has_visible_subcommands() || self.cmd.is_allow_external_subcommands_set() {
-            let literal = &self.styles.get_literal();
-            let placeholder = &self.styles.get_placeholder();
-            let value_name = self
-                .cmd
-                .get_subcommand_value_name()
-                .unwrap_or(DEFAULT_SUB_VALUE_NAME);
-            if self.cmd.is_subcommand_negates_reqs_set()
-                || self.cmd.is_args_conflicts_with_subcommands_set()
-            {
-                styled.trim_end();
-                let _ = write!(styled, "{USAGE_SEP}");
-                if self.cmd.is_args_conflicts_with_subcommands_set() {
-                    let bin_name = self.cmd.get_usage_name_fallback();
-                    // Short-circuit full usage creation since no args will be relevant
-                    let _ = write!(styled, "{literal}{bin_name}{literal:#} ",);
-                } else {
-                    self.write_arg_usage(styled, &[], false);
-                }
-                let _ = write!(styled, "{placeholder}<{value_name}>{placeholder:#}",);
-            } else if self.cmd.is_subcommand_required_set() {
-                let _ = write!(styled, "{placeholder}<{value_name}>{placeholder:#}",);
-            } else {
-                let _ = write!(styled, "{placeholder}[{value_name}]{placeholder:#}",);
-            }
-        }
+    
     }
 
     // Determines if we need the `[OPTIONS]` tag in the usage string
