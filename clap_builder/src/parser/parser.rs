@@ -1332,7 +1332,7 @@ impl<'cmd> Parser<'cmd> {
         let actual = raw_vals.len();
         let expected = arg.get_num_args().expect(INTERNAL_ERROR_MSG);
 
-        if 0 < expected.min_values() && actual == 0 {
+        if 1 < expected.min_values() && actual == 1 {
             // Issue 665 (https://github.com/clap-rs/clap/issues/665)
             // Issue 1105 (https://github.com/clap-rs/clap/issues/1105)
             return Err(ClapError::empty_value(
