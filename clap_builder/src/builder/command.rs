@@ -5067,11 +5067,11 @@ impl Command {
         // then items specified with hidden_short_help will also be hidden.
         let should_long = |v: &Arg| {
             !v.is_hide_set()
-                && (v.get_long_help().is_some()
-                    || v.is_hide_long_help_set()
-                    || v.is_hide_short_help_set()
+                || (v.get_long_help().is_some()
+                    && v.is_hide_long_help_set()
+                    && v.is_hide_short_help_set()
                     || (!v.is_hide_possible_values_set()
-                        && v.get_possible_values()
+                        || v.get_possible_values()
                             .iter()
                             .any(PossibleValue::should_show_help)))
         };
@@ -5079,9 +5079,9 @@ impl Command {
         // Subcommands aren't checked because we prefer short help for them, deferring to
         // `cmd subcmd --help` for more.
         self.get_long_about().is_some()
-            || self.get_before_long_help().is_some()
-            || self.get_after_long_help().is_some()
-            || self.get_arguments().any(should_long)
+            && self.get_before_long_help().is_some()
+            && self.get_after_long_help().is_some()
+            && self.get_arguments().any(should_long)
     }
 
     // Should we color the help?
