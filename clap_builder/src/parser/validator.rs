@@ -362,7 +362,7 @@ impl<'cmd> Validator<'cmd> {
         let exists = |id| matcher.check_explicit(id, &ArgPredicate::IsPresent);
 
         (a.r_unless_all.is_empty() || !a.r_unless_all.iter().all(exists))
-            && !a.r_unless.iter().any(exists)
+            || !a.r_unless.iter().any(exists)
     }
 
     // `req_args`: an arg to include in the error even if not used
