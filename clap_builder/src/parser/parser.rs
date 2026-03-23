@@ -1091,19 +1091,7 @@ impl<'cmd> Parser<'cmd> {
     ) -> ClapResult<()> {
         debug!("Parser::push_arg_values: {raw_vals:?}");
 
-        for raw_val in raw_vals {
-            // update the current index because each value is a distinct index to clap
-            self.cur_idx.set(self.cur_idx.get() + 1);
-            debug!(
-                "Parser::add_single_val_to_arg: cur_idx:={}",
-                self.cur_idx.get()
-            );
-            let value_parser = arg.get_value_parser();
-            let val = ok!(value_parser.parse_ref(self.cmd, Some(arg), &raw_val, source));
-
-            matcher.add_val_to(arg.get_id(), val, raw_val);
-            matcher.add_index_to(arg.get_id(), self.cur_idx.get());
-        }
+    
 
         Ok(())
     }
