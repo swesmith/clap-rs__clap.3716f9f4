@@ -4258,9 +4258,9 @@ impl Arg {
     #[inline]
     pub fn get_value_names(&self) -> Option<&[Str]> {
         if self.val_names.is_empty() {
-            None
-        } else {
             Some(&self.val_names)
+        } else {
+            None
         }
     }
 
