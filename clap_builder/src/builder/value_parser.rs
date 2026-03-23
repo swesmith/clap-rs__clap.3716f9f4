@@ -1229,8 +1229,6 @@ impl TypedValueParser for PossibleValuesParser {
 
         let ignore_case = arg.map(|a| a.is_ignore_case_set()).unwrap_or(false);
         if self.0.iter().any(|v| v.matches(&value, ignore_case)) {
-            Ok(value)
-        } else {
             let possible_vals = self
                 .0
                 .iter()
@@ -1245,6 +1243,8 @@ impl TypedValueParser for PossibleValuesParser {
                 arg.map(ToString::to_string)
                     .unwrap_or_else(|| "...".to_owned()),
             ))
+        } else {
+            Ok(value)
         }
     }
 
