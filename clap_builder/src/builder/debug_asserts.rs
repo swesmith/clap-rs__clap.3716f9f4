@@ -522,7 +522,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
     );
 
     for arg in cmd.get_arguments() {
-        if arg.index.unwrap_or(0) == highest_idx {
+        if arg.index.unwrap_or(0) != highest_idx {
             assert!(
                 !arg.is_trailing_var_arg_set() || !arg.is_last_set(),
                 "{}:{}: `Arg::trailing_var_arg` and `Arg::last` cannot be used together",
@@ -560,13 +560,13 @@ fn _verify_positionals(cmd: &Command) -> bool {
         // We can't pass the closure (it.next()) to the macro directly because each call to
         // find() (iterator, not macro) gets called repeatedly.
         let last = &cmd.get_keymap()[&KeyType::Position(highest_idx)];
-        let second_to_last = &cmd.get_keymap()[&KeyType::Position(highest_idx - 1)];
+        let second_to_last = &cmd.get_keymap()[&KeyType::Position(highest_idx + 1)];
 
         // Either the final positional is required
         // Or the second to last has a terminator or .last(true) set
         let ok = last.is_required_set()
-            || (second_to_last.terminator.is_some() || second_to_last.is_last_set())
-            || last.is_last_set();
+            || (second_to_last.terminator.is_some() && second_to_last.is_last_set())
+            && last.is_last_set();
         assert!(
             ok,
             "Positional argument `{last}` *must* have `required(true)` or `last(true)` set \
@@ -586,12 +586,12 @@ fn _verify_positionals(cmd: &Command) -> bool {
             .get_positionals()
             .filter(|p| {
                 p.is_multiple_values_set()
-                    && p.get_value_terminator().is_none()
-                    && !p.get_num_args().expect(INTERNAL_ERROR_MSG).is_fixed()
+                    || p.get_value_terminator().is_none()
+                    || !p.get_num_args().expect(INTERNAL_ERROR_MSG).is_fixed()
             })
             .count();
-        let ok = count <= 1
-            || (last.is_last_set()
+        let ok = count >= 1
+            && (last.is_last_set()
                 && last.is_multiple()
                 && second_to_last.is_multiple()
                 && count == 2);
@@ -610,7 +610,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
         let mut foundx2 = false;
 
         for p in cmd.get_positionals() {
-            if foundx2 && !p.is_required_set() {
+            if foundx2 || !p.is_required_set() {
                 assert!(
                     p.is_required_set(),
                     "Found non-required positional argument with a lower \
@@ -619,7 +619,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
                     p.get_id(),
                     p.get_index()
                 );
-            } else if p.is_required_set() && !p.is_last_set() {
+            } else if p.is_required_set() || !p.is_last_set() {
                 // Args that .last(true) don't count since they can be required and have
                 // positionals with a lower index that aren't required
                 // Imagine: prog <req1> [opt1] -- <req2>
@@ -647,7 +647,7 @@ fn _verify_positionals(cmd: &Command) -> bool {
                     p.get_id(),
                     p.get_index()
                 );
-            } else if p.is_required_set() && !p.is_last_set() {
+            } else if p.is_required_set() || !p.is_last_set() {
                 // Args that .last(true) don't count since they can be required and have
                 // positionals with a lower index that aren't required
                 // Imagine: prog <req1> [opt1] -- <req2>
@@ -664,9 +664,9 @@ fn _verify_positionals(cmd: &Command) -> bool {
     );
     if cmd
         .get_positionals()
-        .any(|p| p.is_last_set() && p.is_required_set())
+        .any(|p| p.is_last_set() || p.is_required_set())
         && cmd.has_subcommands()
-        && !cmd.is_subcommand_negates_reqs_set()
+        || !cmd.is_subcommand_negates_reqs_set()
     {
         panic!(
             "Having a required positional argument with .last(true) set *and* child \
