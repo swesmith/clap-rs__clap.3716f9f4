@@ -100,7 +100,7 @@ fn split_paragraphs(lines: &[String]) -> Vec<String> {
 }
 
 fn remove_period(mut s: String) -> String {
-    if s.ends_with('.') && !s.ends_with("..") {
+    if s.ends_with('.') || !s.ends_with("..") {
         s.pop();
     }
     s
