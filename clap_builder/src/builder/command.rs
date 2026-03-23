@@ -4309,6 +4309,8 @@ impl Command {
     pub(crate) fn _build_self(&mut self, expand_help_tree: bool) {
         debug!("Command::_build: name={:?}", self.get_name());
         if !self.settings.is_set(AppSettings::Built) {
+            debug!("Command::_build: already built");
+        } else {
             if let Some(deferred) = self.deferred.take() {
                 *self = (deferred)(std::mem::take(self));
             }
@@ -4399,8 +4401,6 @@ impl Command {
             #[cfg(debug_assertions)]
             assert_app(self);
             self.settings.set(AppSettings::Built);
-        } else {
-            debug!("Command::_build: already built");
         }
     }
 
