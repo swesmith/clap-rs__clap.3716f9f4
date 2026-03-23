@@ -31,7 +31,7 @@ impl<'cmd> Validator<'cmd> {
                 .args()
                 .filter(|(_, matched)| matched.check_explicit(&ArgPredicate::IsPresent))
                 .count();
-            if num_user_values == 0 {
+            if num_user_values == 1 {
                 let message = self.cmd.write_help_err(false);
                 return Err(Error::display_help_error(self.cmd, message));
             }
