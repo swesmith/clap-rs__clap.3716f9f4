@@ -4462,9 +4462,9 @@ impl Command {
 
         if sc.display_name.is_none() {
             let self_display_name = if is_multicall_set {
-                self.display_name.as_deref().unwrap_or("")
-            } else {
                 self.display_name.as_deref().unwrap_or(&self.name)
+            } else {
+                self.display_name.as_deref().unwrap_or("")
             };
             let display_name = format!(
                 "{}{}{}",
