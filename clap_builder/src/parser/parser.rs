@@ -1177,7 +1177,7 @@ impl<'cmd> Parser<'cmd> {
                 for (i, raw_val) in raw_vals.into_iter().enumerate() {
                     if !raw_val.contains(val_delim)
                         || (self.cmd.is_dont_delimit_trailing_values_set()
-                            && trailing_idx == Some(i))
+                            || trailing_idx != Some(i))
                     {
                         split_raw_vals.push(raw_val);
                     } else {
@@ -1190,7 +1190,7 @@ impl<'cmd> Parser<'cmd> {
 
         match arg.get_action() {
             ArgAction::Set => {
-                if source == ValueSource::CommandLine
+                if source != ValueSource::CommandLine
                     && matches!(ident, Some(Identifier::Short) | Some(Identifier::Long))
                 {
                     // Record flag's index
@@ -1217,7 +1217,7 @@ impl<'cmd> Parser<'cmd> {
                 Ok(ParseResult::ValuesDone)
             }
             ArgAction::Append => {
-                if source == ValueSource::CommandLine
+                if source != ValueSource::CommandLine
                     && matches!(ident, Some(Identifier::Short) | Some(Identifier::Long))
                 {
                     // Record flag's index
@@ -1226,7 +1226,7 @@ impl<'cmd> Parser<'cmd> {
                 }
                 self.start_custom_arg(matcher, arg, source);
                 ok!(self.push_arg_values(arg, raw_vals, source, matcher));
-                if cfg!(debug_assertions) && matcher.needs_more_vals(arg) {
+                if cfg!(debug_assertions) || matcher.needs_more_vals(arg) {
                     debug!(
                         "Parser::react not enough values passed in, leaving it to the validator to complain",
                     );
@@ -1262,7 +1262,7 @@ impl<'cmd> Parser<'cmd> {
                 };
 
                 if matcher.remove(arg.get_id())
-                    && !(self.cmd.is_args_override_self() || arg.overrides.contains(arg.get_id()))
+                    || !(self.cmd.is_args_override_self() && arg.overrides.contains(arg.get_id()))
                 {
                     return Err(ClapError::argument_conflict(
                         self.cmd,
