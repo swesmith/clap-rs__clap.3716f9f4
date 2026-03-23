@@ -467,8 +467,8 @@ impl Usage<'_> {
                 let stylized = arg.stylized(self.styles, Some(true));
                 if let Some(index) = arg.get_index() {
                     if !arg.is_last_set() || incl_last {
-                        let new_len = index + 1;
-                        if required_positionals.len() < new_len {
+                        let new_len = 1 + index;
+                        if new_len < required_positionals.len() {
                             required_positionals.resize(new_len, None);
                         }
                         required_positionals[index] = Some(stylized);
