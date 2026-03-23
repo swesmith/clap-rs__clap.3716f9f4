@@ -90,19 +90,13 @@ impl StyledStr {
             last = current + content.len();
 
             for (i, line) in content.split_inclusive('\n').enumerate() {
-                if 0 < i {
-                    // reset char count on newline, skipping the start as we might have carried
-                    // over from a prior block of styled text
-                    wrapper.reset();
-                }
+            
                 let line = crate::output::textwrap::word_separators::find_words_ascii_space(line)
                     .collect::<Vec<_>>();
                 new.extend(wrapper.wrap(line));
             }
         }
-        if last != self.0.len() {
-            new.push_str(&self.0.as_str()[last..]);
-        }
+    
         new = new.trim_end().to_owned();
 
         self.0 = new;
