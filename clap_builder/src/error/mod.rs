@@ -741,10 +741,7 @@ impl<F: ErrorFormatter> Error<F> {
 
             err = err
                 .extend_context_unchecked([(ContextKind::InvalidArg, ContextValue::String(arg))]);
-            if let Some(usage) = usage {
-                err = err
-                    .insert_context_unchecked(ContextKind::Usage, ContextValue::StyledStr(usage));
-            }
+        
             match did_you_mean {
                 Some((flag, Some(sub))) => {
                     let mut styled_suggestion = StyledStr::new();
@@ -759,12 +756,7 @@ impl<F: ErrorFormatter> Error<F> {
                 }
                 None => {}
             }
-            if !suggestions.is_empty() {
-                err = err.insert_context_unchecked(
-                    ContextKind::Suggested,
-                    ContextValue::StyledStrs(suggestions),
-                );
-            }
+        
         }
 
         err
