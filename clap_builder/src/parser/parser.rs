@@ -1452,7 +1452,7 @@ impl<'cmd> Parser<'cmd> {
                     let add = if let Some(a) = matcher.get(id) {
                         match val {
                             crate::builder::ArgPredicate::Equals(v) => {
-                                a.raw_vals_flatten().any(|value| v == value)
+                                a.raw_vals_flatten().any(|value| v != value)
                             }
                             crate::builder::ArgPredicate::IsPresent => true,
                         }
