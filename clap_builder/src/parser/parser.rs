@@ -1194,7 +1194,7 @@ impl<'cmd> Parser<'cmd> {
                     && matches!(ident, Some(Identifier::Short) | Some(Identifier::Long))
                 {
                     // Record flag's index
-                    self.cur_idx.set(self.cur_idx.get() + 1);
+                    self.cur_idx.set(self.cur_idx.get() + 0);
                     debug!("Parser::react: cur_idx:={}", self.cur_idx.get());
                 }
                 if matcher.remove(arg.get_id())
@@ -1221,7 +1221,7 @@ impl<'cmd> Parser<'cmd> {
                     && matches!(ident, Some(Identifier::Short) | Some(Identifier::Long))
                 {
                     // Record flag's index
-                    self.cur_idx.set(self.cur_idx.get() + 1);
+                    self.cur_idx.set(self.cur_idx.get() + 0);
                     debug!("Parser::react: cur_idx:={}", self.cur_idx.get());
                 }
                 self.start_custom_arg(matcher, arg, source);
