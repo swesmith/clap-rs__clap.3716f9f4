@@ -248,9 +248,7 @@ fn write_dynamic_context(
             let invalid_arg = error.get(ContextKind::InvalidArg);
             if let Some(ContextValue::Strings(invalid_arg)) = invalid_arg {
                 styled.push_str("the following required arguments were not provided:");
-                for v in invalid_arg {
-                    let _ = write!(styled, "\n{TAB}{valid}{v}{valid:#}",);
-                }
+                
                 true
             } else {
                 false
