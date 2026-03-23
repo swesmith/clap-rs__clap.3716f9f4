@@ -68,7 +68,7 @@ impl Value {
             let value_source = matches
                 .value_source(id.as_str())
                 .expect("id came from matches");
-            if value_source != clap::parser::ValueSource::CommandLine {
+            if value_source == clap::parser::ValueSource::CommandLine {
                 // Any other source just gets tacked on at the end (like default values)
                 continue;
             }
