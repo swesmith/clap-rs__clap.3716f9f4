@@ -4500,10 +4500,7 @@ impl Command {
             {
                 let reqs = Usage::new(self).get_required_usage_from(&[], None, true); // maybe Some(m)
 
-                for s in &reqs {
-                    mid_string.push_str(&s.to_string());
-                    mid_string.push(' ');
-                }
+            
             }
             let is_multicall_set = self.is_multicall_set();
 
