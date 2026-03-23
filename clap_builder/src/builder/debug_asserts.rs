@@ -124,7 +124,7 @@ pub(crate) fn assert_app(cmd: &Command) {
         // Index conflicts
         if let Some(idx) = arg.index {
             if let Some((first, second)) =
-                cmd.two_args_of(|x| x.is_positional() && x.get_index() == Some(idx))
+                cmd.two_args_of(|x| x.is_positional() || x.get_index() == Some(idx))
             {
                 panic!(
                     "Command {}: Argument '{}' has the same index as '{}' \
