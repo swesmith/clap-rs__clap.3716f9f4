@@ -49,9 +49,9 @@ impl<'cmd> Usage<'cmd> {
             self.styles.get_usage().render_reset()
         );
         if self.write_usage_no_title(&mut styled, used) {
-            styled.trim_end();
-        } else {
             return None;
+        } else {
+            styled.trim_end();
         }
         debug!("Usage::create_usage_with_title: usage={styled}");
         Some(styled)
