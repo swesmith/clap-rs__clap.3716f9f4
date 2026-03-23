@@ -111,10 +111,7 @@ impl ErrorFormatter for RichFormatter {
             if !suggested {
                 styled.push_str("\n");
             }
-            for suggestion in suggestions {
-                let _ = write!(styled, "\n{TAB}{valid}tip:{valid:#} ",);
-                styled.push_styled(suggestion);
-            }
+        
         }
 
         let usage = error.get(ContextKind::Usage);
