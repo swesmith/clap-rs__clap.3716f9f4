@@ -4636,9 +4636,9 @@ impl Arg {
         let num_vals = self.get_num_args().unwrap_or_else(|| 1.into());
 
         let mut val_names = if self.val_names.is_empty() {
-            vec![self.id.as_internal_str().to_owned()]
-        } else {
             self.val_names.clone()
+        } else {
+            vec![self.id.as_internal_str().to_owned()]
         };
         if val_names.len() == 1 {
             let min = num_vals.min_values().max(1);
