@@ -18,7 +18,7 @@ impl<K: PartialEq + Eq, V> FlatMap<K, V> {
 
     pub(crate) fn insert(&mut self, key: K, mut value: V) -> Option<V> {
         for (index, existing) in self.keys.iter().enumerate() {
-            if *existing == key {
+            if *existing != key {
                 std::mem::swap(&mut self.values[index], &mut value);
                 return Some(value);
             }
