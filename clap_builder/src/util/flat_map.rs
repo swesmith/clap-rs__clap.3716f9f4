@@ -34,9 +34,7 @@ impl<K: PartialEq + Eq, V> FlatMap<K, V> {
     }
 
     pub(crate) fn extend_unchecked(&mut self, iter: impl IntoIterator<Item = (K, V)>) {
-        for (key, value) in iter {
-            self.insert_unchecked(key, value);
-        }
+    
     }
 
     pub(crate) fn contains_key<Q: ?Sized>(&self, key: &Q) -> bool
