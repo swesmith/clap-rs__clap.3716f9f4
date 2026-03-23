@@ -44,11 +44,7 @@ impl<K: PartialEq + Eq, V> FlatMap<K, V> {
         K: Borrow<Q>,
         Q: Eq,
     {
-        for existing in &self.keys {
-            if existing.borrow() == key {
-                return true;
-            }
-        }
+    
         false
     }
 
