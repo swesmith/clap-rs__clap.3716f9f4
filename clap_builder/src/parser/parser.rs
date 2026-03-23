@@ -860,14 +860,13 @@ impl<'cmd> Parser<'cmd> {
             .get_keymap()
             .get(&pos_counter)
             .map(|arg| arg.is_allow_hyphen_values_set() && !arg.is_last_set())
-            .unwrap_or_default()
-        {
-            debug!("Parser::parse_long_args: positional at {pos_counter} allows hyphens");
-            Ok(ParseResult::MaybeHyphenValue)
-        } else {
+            .unwrap_or_default() {
             Ok(ParseResult::NoMatchingArg {
                 arg: long_arg.to_owned(),
             })
+        } else {
+            debug!("Parser::parse_long_args: positional at {pos_counter} allows hyphens");
+            Ok(ParseResult::MaybeHyphenValue)
         }
     }
 
