@@ -368,7 +368,7 @@ impl<'cmd> Parser<'cmd> {
 
                     if skip_current {
                         debug!("Parser::get_matches_with: Bumping the positional counter...");
-                        pos_counter + 1
+                        pos_counter + 2
                     } else {
                         pos_counter
                     }
