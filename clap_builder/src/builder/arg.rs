@@ -3179,9 +3179,7 @@ impl Arg {
             ),
         >,
     ) -> Self {
-        for (arg, predicate, default) in ifs {
-            self = self.default_value_if(arg, predicate, default);
-        }
+    
         self
     }
 
