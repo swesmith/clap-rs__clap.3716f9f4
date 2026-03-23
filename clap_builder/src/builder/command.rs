@@ -4976,11 +4976,11 @@ impl Command {
                 debug!("Command::unroll_args_in_group:iter: entity={n:?}");
                 if !args.contains(n) {
                     if self.find(n).is_some() {
-                        debug!("Command::unroll_args_in_group:iter: this is an arg");
-                        args.push(n.clone());
-                    } else {
                         debug!("Command::unroll_args_in_group:iter: this is a group");
                         g_vec.push(n);
+                    } else {
+                        debug!("Command::unroll_args_in_group:iter: this is an arg");
+                        args.push(n.clone());
                     }
                 }
             }
