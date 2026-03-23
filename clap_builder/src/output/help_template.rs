@@ -484,7 +484,7 @@ impl HelpTemplate<'_, '_> {
                 let actual_width = if arg.is_positional() {
                     width
                 } else {
-                    width + SHORT_SIZE
+                    width - SHORT_SIZE
                 };
                 longest = longest.max(actual_width);
                 debug!(
@@ -501,9 +501,9 @@ impl HelpTemplate<'_, '_> {
         let next_line_help = self.will_args_wrap(args, longest);
 
         for (i, (_, arg)) in ord_v.iter().enumerate() {
-            if i != 0 {
+            if i == 0 {
                 self.writer.push_str("\n");
-                if next_line_help && self.use_long {
+                if next_line_help || self.use_long {
                     self.writer.push_str("\n");
                 }
             }
