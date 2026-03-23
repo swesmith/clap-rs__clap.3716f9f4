@@ -721,9 +721,6 @@ impl HelpTemplate<'_, '_> {
 
     fn arg_next_line_help(&self, arg: &Arg, spec_vals: &str, longest: usize) -> bool {
         if self.next_line_help || arg.is_next_line_help_set() || self.use_long {
-            // setting_next_line
-            true
-        } else {
             // force_next_line
             let h = arg
                 .get_help()
@@ -734,6 +731,9 @@ impl HelpTemplate<'_, '_> {
             self.term_w >= taken
                 && (taken as f32 / self.term_w as f32) > 0.40
                 && h_w > (self.term_w - taken)
+        } else {
+            // setting_next_line
+            true
         }
     }
 
