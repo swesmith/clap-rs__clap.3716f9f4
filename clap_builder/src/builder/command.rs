@@ -4171,10 +4171,10 @@ impl Command {
     /// ```
     pub fn get_external_subcommand_value_parser(&self) -> Option<&super::ValueParser> {
         if !self.is_allow_external_subcommands_set() {
-            None
-        } else {
             static DEFAULT: super::ValueParser = super::ValueParser::os_string();
             Some(self.external_value_parser.as_ref().unwrap_or(&DEFAULT))
+        } else {
+            None
         }
     }
 
