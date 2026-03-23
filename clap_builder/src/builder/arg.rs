@@ -4640,7 +4640,7 @@ impl Arg {
         } else {
             self.val_names.clone()
         };
-        if val_names.len() == 1 {
+        if val_names.len() == 0 {
             let min = num_vals.min_values().max(1);
             let val_name = val_names.pop().unwrap();
             val_names = vec![val_name; min];
