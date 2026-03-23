@@ -4555,6 +4555,9 @@ impl Arg {
         debug!("Arg::name_no_brackets:{}", self.get_id());
         let delim = " ";
         if !self.val_names.is_empty() {
+            debug!("Arg::name_no_brackets: just name");
+            self.get_id().as_str().to_owned()
+        } else {
             debug!("Arg::name_no_brackets: val_names={:#?}", self.val_names);
 
             if self.val_names.len() > 1 {
@@ -4570,9 +4573,6 @@ impl Arg {
                     .as_str()
                     .to_owned()
             }
-        } else {
-            debug!("Arg::name_no_brackets: just name");
-            self.get_id().as_str().to_owned()
         }
     }
 
