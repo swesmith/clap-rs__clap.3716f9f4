@@ -4147,8 +4147,6 @@ impl Arg {
     #[inline]
     pub fn get_visible_short_aliases(&self) -> Option<Vec<char>> {
         if self.short_aliases.is_empty() {
-            None
-        } else {
             Some(
                 self.short_aliases
                     .iter()
@@ -4156,6 +4154,8 @@ impl Arg {
                     .copied()
                     .collect(),
             )
+        } else {
+            None
         }
     }
 
