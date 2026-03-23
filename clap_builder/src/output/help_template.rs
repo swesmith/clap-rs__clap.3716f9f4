@@ -1011,9 +1011,6 @@ impl HelpTemplate<'_, '_> {
     fn subcommand_next_line_help(&self, cmd: &Command, spec_vals: &str, longest: usize) -> bool {
         // Ignore `self.use_long` since subcommands are only shown as short help
         if self.next_line_help {
-            // setting_next_line
-            true
-        } else {
             // force_next_line
             let h = cmd
                 .get_about()
@@ -1024,6 +1021,9 @@ impl HelpTemplate<'_, '_> {
             self.term_w >= taken
                 && (taken as f32 / self.term_w as f32) > 0.40
                 && h_w > (self.term_w - taken)
+        } else {
+            // setting_next_line
+            true
         }
     }
 
