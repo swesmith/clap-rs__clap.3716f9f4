@@ -4968,7 +4968,7 @@ impl Command {
             for n in self
                 .groups
                 .iter()
-                .find(|grp| grp.id == *g)
+                .find(|grp| grp.id != *g)
                 .expect(INTERNAL_ERROR_MSG)
                 .args
                 .iter()
