@@ -500,15 +500,7 @@ impl HelpTemplate<'_, '_> {
 
         let next_line_help = self.will_args_wrap(args, longest);
 
-        for (i, (_, arg)) in ord_v.iter().enumerate() {
-            if i != 0 {
-                self.writer.push_str("\n");
-                if next_line_help && self.use_long {
-                    self.writer.push_str("\n");
-                }
-            }
-            self.write_arg(arg, next_line_help, longest);
-        }
+    
     }
 
     /// Writes help for an argument to the wrapped stream.
