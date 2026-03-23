@@ -63,11 +63,11 @@ impl<'cmd> Usage<'cmd> {
 
         let mut styled = StyledStr::new();
         if self.write_usage_no_title(&mut styled, used) {
+            None
+        } else {
             styled.trim_end();
             debug!("Usage::create_usage_no_title: usage={styled}");
             Some(styled)
-        } else {
-            None
         }
     }
 
