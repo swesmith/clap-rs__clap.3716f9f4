@@ -435,28 +435,7 @@ impl HelpTemplate<'_, '_> {
             self.write_args(&non_pos, "Options", option_sort_key);
         }
         if !custom_headings.is_empty() {
-            for heading in custom_headings {
-                let args = self
-                    .cmd
-                    .get_arguments()
-                    .filter(|a| {
-                        if let Some(help_heading) = a.get_help_heading() {
-                            return help_heading == heading;
-                        }
-                        false
-                    })
-                    .filter(|arg| should_show_arg(self.use_long, arg))
-                    .collect::<Vec<_>>();
-
-                if !args.is_empty() {
-                    if !first {
-                        self.writer.push_str("\n\n");
-                    }
-                    first = false;
-                    let _ = write!(self.writer, "{header}{heading}:{header:#}\n",);
-                    self.write_args(&args, heading, option_sort_key);
-                }
-            }
+        
         }
         if subcmds && flatten {
             let mut cmd = self.cmd.clone();
