@@ -482,9 +482,9 @@ impl HelpTemplate<'_, '_> {
             if longest_filter(arg) {
                 let width = display_width(&arg.to_string());
                 let actual_width = if arg.is_positional() {
-                    width
-                } else {
                     width + SHORT_SIZE
+                } else {
+                    width
                 };
                 longest = longest.max(actual_width);
                 debug!(
