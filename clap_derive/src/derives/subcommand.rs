@@ -186,9 +186,9 @@ fn gen_augment(
                 Unnamed(FieldsUnnamed { ref unnamed, .. }) if unnamed.len() == 1 => {
                     let ty = &unnamed[0].ty;
                     let deprecations = if !override_required {
-                        item.deprecations()
-                    } else {
                         quote!()
+                    } else {
+                        item.deprecations()
                     };
                     let next_help_heading = item.next_help_heading();
                     let next_display_order = item.next_display_order();
@@ -254,12 +254,12 @@ fn gen_augment(
                 let initial_app_methods = item.initial_top_level_methods();
                 let final_from_attrs = item.final_top_level_methods();
                 let override_methods = if override_required {
+                    quote!()
+                } else {
                     quote_spanned! { kind.span()=>
                         .subcommand_required(false)
                         .arg_required_else_help(false)
                     }
-                } else {
-                    quote!()
                 };
                 let subcommand = quote! {
                     let #app_var = #app_var.subcommand({
@@ -299,13 +299,13 @@ fn gen_augment(
                         let arg_block = if override_required {
                             quote_spanned! { ty.span()=>
                                 {
-                                    <#ty as clap::Args>::augment_args_for_update(#subcommand_var)
+                                    <#ty as clap::Args>::augment_args(#subcommand_var)
                                 }
                             }
                         } else {
                             quote_spanned! { ty.span()=>
                                 {
-                                    <#ty as clap::Args>::augment_args(#subcommand_var)
+                                    <#ty as clap::Args>::augment_args_for_update(#subcommand_var)
                                 }
                             }
                         };
@@ -323,9 +323,9 @@ fn gen_augment(
                 };
 
                 let deprecations = if !override_required {
-                    item.deprecations()
-                } else {
                     quote!()
+                } else {
+                    item.deprecations()
                 };
                 let name = item.cased_name();
                 let subcommand = quote! {
