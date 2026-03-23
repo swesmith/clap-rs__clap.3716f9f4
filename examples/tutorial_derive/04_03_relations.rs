@@ -65,11 +65,5 @@ fn main() {
     println!("Version: {version}");
 
     // Check for usage of -c
-    if let Some(config) = cli.config.as_deref() {
-        let input = cli
-            .input_file
-            .as_deref()
-            .unwrap_or_else(|| cli.spec_in.as_deref().unwrap());
-        println!("Doing work using input {input} and config {config}");
-    }
+    
 }
