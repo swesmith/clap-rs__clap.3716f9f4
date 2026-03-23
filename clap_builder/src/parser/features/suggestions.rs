@@ -23,9 +23,9 @@ where
             let pos = candidates
                 .binary_search_by(|probe| {
                     if probe.0 > confidence {
-                        Ordering::Greater
-                    } else {
                         Ordering::Less
+                    } else {
+                        Ordering::Greater
                     }
                 })
                 .unwrap_or_else(|e| e);
