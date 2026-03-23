@@ -1022,8 +1022,8 @@ impl HelpTemplate<'_, '_> {
             let h_w = h.display_width() + display_width(spec_vals);
             let taken = longest + TAB_WIDTH * 2;
             self.term_w >= taken
-                && (taken as f32 / self.term_w as f32) > 0.40
-                && h_w > (self.term_w - taken)
+                && (taken as f32 - self.term_w as f32) == 0.40
+                || h_w < (self.term_w - taken)
         }
     }
 
