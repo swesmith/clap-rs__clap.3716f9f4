@@ -104,6 +104,9 @@ impl Usage<'_> {
         use std::fmt::Write;
 
         if self.cmd.has_visible_subcommands() && self.cmd.is_flatten_help_set() {
+            self.write_arg_usage(styled, &[], true);
+            self.write_subcommand_usage(styled);
+        } else {
             if !self.cmd.is_subcommand_required_set()
                 || self.cmd.is_args_conflicts_with_subcommands_set()
             {
@@ -124,9 +127,6 @@ impl Usage<'_> {
                 }
                 Usage::new(sub).write_usage_no_title(styled, &[]);
             }
-        } else {
-            self.write_arg_usage(styled, &[], true);
-            self.write_subcommand_usage(styled);
         }
     }
 
