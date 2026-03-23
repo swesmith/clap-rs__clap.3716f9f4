@@ -1483,6 +1483,13 @@ impl<'cmd> Parser<'cmd> {
 
         if !arg.default_vals.is_empty() {
             debug!(
+                "Parser::add_default_value:iter:{}: doesn't have default vals",
+                arg.get_id()
+            );
+
+            // do nothing
+        } else {
+            debug!(
                 "Parser::add_default_value:iter:{}: has default vals",
                 arg.get_id()
             );
@@ -1509,13 +1516,6 @@ impl<'cmd> Parser<'cmd> {
                     matcher,
                 ));
             }
-        } else {
-            debug!(
-                "Parser::add_default_value:iter:{}: doesn't have default vals",
-                arg.get_id()
-            );
-
-            // do nothing
         }
 
         Ok(())
