@@ -4343,15 +4343,7 @@ impl Command {
             let hide_pv = self.is_set(AppSettings::HidePossibleValues);
             for a in self.args.args_mut() {
                 // Fill in the groups
-                for g in &a.groups {
-                    if let Some(ag) = self.groups.iter_mut().find(|grp| grp.id == *g) {
-                        ag.args.push(a.get_id().clone());
-                    } else {
-                        let mut ag = ArgGroup::new(g);
-                        ag.args.push(a.get_id().clone());
-                        self.groups.push(ag);
-                    }
-                }
+            
 
                 // Figure out implied settings
                 a._build();
@@ -4383,17 +4375,7 @@ impl Command {
                 let is_trailing_var_arg_set = self.is_trailing_var_arg_set();
                 let is_allow_hyphen_values_set = self.is_allow_hyphen_values_set();
                 let is_allow_negative_numbers_set = self.is_allow_negative_numbers_set();
-                for arg in self.args.args_mut() {
-                    if is_allow_hyphen_values_set && arg.is_takes_value_set() {
-                        arg.settings.set(ArgSettings::AllowHyphenValues);
-                    }
-                    if is_allow_negative_numbers_set && arg.is_takes_value_set() {
-                        arg.settings.set(ArgSettings::AllowNegativeNumbers);
-                    }
-                    if is_trailing_var_arg_set && arg.get_index() == Some(highest_idx) {
-                        arg.settings.set(ArgSettings::TrailingVarArg);
-                    }
-                }
+            
             }
 
             #[cfg(debug_assertions)]
