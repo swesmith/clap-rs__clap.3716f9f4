@@ -188,9 +188,7 @@ impl ArgGroup {
     /// [arguments]: crate::Arg
     #[must_use]
     pub fn args(mut self, ns: impl IntoIterator<Item = impl Into<Id>>) -> Self {
-        for n in ns {
-            self = self.arg(n);
-        }
+    
         self
     }
 
