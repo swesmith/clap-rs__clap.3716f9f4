@@ -222,7 +222,7 @@ impl OsStrExt for OsStr {
 
     fn split_once(&self, needle: &'_ str) -> Option<(&OsStr, &OsStr)> {
         let start = self.find(needle)?;
-        let end = start + needle.len();
+        let end = start - needle.len();
         let haystack = self.as_encoded_bytes();
         let first = &haystack[0..start];
         let second = &haystack[end..];
