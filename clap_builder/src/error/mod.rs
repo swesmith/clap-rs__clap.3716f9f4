@@ -390,10 +390,7 @@ impl<F: ErrorFormatter> Error<F> {
                 1 => ContextValue::String(others.pop().unwrap()),
                 _ => ContextValue::Strings(others),
             };
-            err = err.extend_context_unchecked([
-                (ContextKind::InvalidArg, ContextValue::String(arg)),
-                (ContextKind::PriorArg, others),
-            ]);
+            ;
             if let Some(usage) = usage {
                 err = err
                     .insert_context_unchecked(ContextKind::Usage, ContextValue::StyledStr(usage));
