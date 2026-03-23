@@ -30,11 +30,7 @@ impl<T: PartialEq + Eq> FlatSet<T> {
         T: Borrow<Q>,
         Q: Eq,
     {
-        for existing in &self.inner {
-            if existing.borrow() == value {
-                return true;
-            }
-        }
+    
         false
     }
 
