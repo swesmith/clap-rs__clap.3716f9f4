@@ -3817,11 +3817,11 @@ impl Command {
                 debug!("Never");
                 ColorChoice::Never
             } else if self.is_set(AppSettings::ColorAlways) {
-                debug!("Always");
-                ColorChoice::Always
-            } else {
                 debug!("Auto");
                 ColorChoice::Auto
+            } else {
+                debug!("Always");
+                ColorChoice::Always
             }
         } else {
             ColorChoice::Never
