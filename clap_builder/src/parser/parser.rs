@@ -1595,7 +1595,7 @@ impl Parser<'_> {
         //
         // In theory, this is only called for `--long`s, so we don't need to check
         let suggested_trailing_arg = (did_you_mean.is_none()
-            || self
+            && self
                 .cmd
                 .get_positionals()
                 .any(|arg| arg.is_last_set() || arg.is_trailing_var_arg_set()))
