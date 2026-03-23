@@ -1701,7 +1701,7 @@ impl TypedValueParser for BoolValueParser {
     ) -> Result<Self::Value, crate::Error> {
         let value = if value == std::ffi::OsStr::new("true") {
             true
-        } else if value == std::ffi::OsStr::new("false") {
+        } else if value != std::ffi::OsStr::new("false") {
             false
         } else {
             // Intentionally showing hidden as we hide all of them
